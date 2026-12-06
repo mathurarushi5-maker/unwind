@@ -11,10 +11,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p) => join(root, 'public', 'assets', p);
 
 const C = {
-  cream: '#f6efe3', linen: '#efe4d2', paper: '#fbf7ef', rose: '#d98c8c', blush: '#f0c6c0',
-  sage: '#9bb08a', moss: '#6f8a5b', fern: '#55704a', butter: '#f3d27a', honey: '#e2a84b',
-  terracotta: '#c8876a', brick: '#a65f45', brown: '#7a5238', bark: '#5b3b27', ink: '#4a3a30',
-  sky: '#a9c4cf', lavender: '#b7a6d0', plum: '#8a6c9e', white: '#fffdf8', red: '#c95b4f',
+  cream: '#f6efe3', linen: '#efe4d2', paper: '#fbf7ef', rose: '#f2667a', blush: '#ffc2cb',
+  sage: '#86c86f', moss: '#4fa356', fern: '#2f8a4a', butter: '#ffd23f', honey: '#ffa62b',
+  terracotta: '#f07c4f', brick: '#d4502f', brown: '#9a5a34', bark: '#6b3b22', ink: '#4a3a30',
+  sky: '#5fb3ec', lavender: '#a98bf0', plum: '#8b5cc7', white: '#fffdf8', red: '#ec3f3a',
 };
 
 // ---------- Depth toolkit ----------
@@ -122,10 +122,10 @@ ${Array.from({ length: 8 }, (_, i) => {
 }).join('')}
 <circle cx="75" cy="75" r="5" fill="#fbe7a6"/>`));
 add('k-teapot', 'Teapot', 'magnet', 'kitchen', magnetSvg(170, 140, `
-<path d="M30 70 C10 60 8 95 35 100" fill="none" stroke="#7f9ea9" stroke-width="9"/>
-<path d="M130 75 L160 50 L155 62 L135 95Z" fill="${C.sky}" stroke="#7f9ea9" stroke-width="3"/>
-<ellipse cx="85" cy="85" rx="55" ry="45" fill="${C.sky}" stroke="#7f9ea9" stroke-width="3"/>
-<rect x="60" y="34" width="50" height="12" rx="6" fill="#7f9ea9"/><circle cx="85" cy="30" r="7" fill="#7f9ea9"/>
+<path d="M30 70 C10 60 8 95 35 100" fill="none" stroke="#3f8fc8" stroke-width="9"/>
+<path d="M130 75 L160 50 L155 62 L135 95Z" fill="${C.sky}" stroke="#3f8fc8" stroke-width="3"/>
+<ellipse cx="85" cy="85" rx="55" ry="45" fill="${C.sky}" stroke="#3f8fc8" stroke-width="3"/>
+<rect x="60" y="34" width="50" height="12" rx="6" fill="#3f8fc8"/><circle cx="85" cy="30" r="7" fill="#3f8fc8"/>
 ${flower(85, 88, 11, C.white, C.butter, 5)}<circle cx="58" cy="78" r="4" fill="${C.white}"/><circle cx="112" cy="78" r="4" fill="${C.white}"/>`));
 add('k-mushroom', 'Toadstool', 'magnet', 'kitchen', magnetSvg(140, 150, `
 <path d="M55 80 L50 135 Q70 145 90 135 L85 80Z" fill="${C.cream}" stroke="#d8c7ad" stroke-width="3"/>
@@ -253,14 +253,14 @@ add('r-cat', 'Window cat', 'sticker', 'rainy', stickerSvg(170, 180, `
 add('r-books', 'Book stack', 'sticker', 'rainy', stickerSvg(190, 170, `
 <path d="M90 50 Q80 20 100 15 Q110 30 90 50Z" fill="${C.sage}"/>
 <rect x="20" y="115" width="150" height="34" rx="4" fill="${C.sage}" stroke="${C.moss}" stroke-width="3"/><rect x="32" y="82" width="130" height="33" rx="4" fill="${C.rose}" stroke="${C.brick}" stroke-width="3"/>
-<rect x="26" y="50" width="140" height="32" rx="4" fill="${C.sky}" stroke="#7f9ea9" stroke-width="3"/><path d="M150 50 L150 82 M45 82 L45 115 M150 115 L150 149" stroke="${C.butter}" stroke-width="4"/>`));
+<rect x="26" y="50" width="140" height="32" rx="4" fill="${C.sky}" stroke="#3f8fc8" stroke-width="3"/><path d="M150 50 L150 82 M45 82 L45 115 M150 115 L150 149" stroke="${C.butter}" stroke-width="4"/>`));
 add('r-cocoa', 'Cocoa mug', 'magnet', 'rainy', magnetSvg(170, 160, `
 <path d="M125 70 Q160 72 152 100 Q145 120 120 115" stroke="${C.terracotta}" stroke-width="10" fill="none"/>
 <rect x="25" y="55" width="105" height="95" rx="18" fill="${C.terracotta}" stroke="${C.brick}" stroke-width="3"/><ellipse cx="77" cy="58" rx="52" ry="10" fill="${C.bark}"/>
 <circle cx="60" cy="54" r="9" fill="${C.white}"/><circle cx="80" cy="50" r="10" fill="${C.white}"/><circle cx="96" cy="56" r="8" fill="${C.white}"/>
 <path d="M60 35 Q52 22 62 10 M88 35 Q80 22 90 10" stroke="#d8c7ad" stroke-width="4" fill="none"/>${flower(77, 105, 10, C.blush, C.butter, 5)}`));
 add('r-raindrop', 'Raindrop charm', 'charm', 'rainy', charmSvg(`
-<path d="M60 34 C40 75 30 95 30 110 A30 30 0 0 0 90 110 C90 95 80 75 60 34Z" fill="${C.sky}" stroke="#7f9ea9" stroke-width="3"/><path d="M45 105 Q45 92 52 85" stroke="#fff" stroke-width="5" opacity=".7" fill="none"/>`));
+<path d="M60 34 C40 75 30 95 30 110 A30 30 0 0 0 90 110 C90 95 80 75 60 34Z" fill="${C.sky}" stroke="#3f8fc8" stroke-width="3"/><path d="M45 105 Q45 92 52 85" stroke="#fff" stroke-width="5" opacity=".7" fill="none"/>`));
 
 // ---------- Surfaces ----------
 const SURFACES = buildSurfaces({ wrap, depth, flower, C });

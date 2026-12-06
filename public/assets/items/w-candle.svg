@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="210" viewBox="0 0 120 210"><defs><radialGradient id="v7a5238" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#a58873"/><stop offset=".55" stop-color="#7a5238"/><stop offset="1" stop-color="#6a4730"/></radialGradient><radialGradient id="vf6efe3" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#f9f3e7"/><stop offset=".55" stop-color="#f6efe3"/><stop offset="1" stop-color="#cdc4b9"/></radialGradient><radialGradient id="ve2a84b" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#ebc280"/><stop offset=".55" stop-color="#e2a84b"/><stop offset="1" stop-color="#bd8c3f"/></radialGradient><radialGradient id="vf3d27a" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#f7dfa0"/><stop offset=".55" stop-color="#f3d27a"/><stop offset="1" stop-color="#cbad65"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="210" viewBox="0 0 120 210"><defs><radialGradient id="v9a5a34" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#ba8d70"/><stop offset=".55" stop-color="#9a5a34"/><stop offset="1" stop-color="#844d2d"/></radialGradient><radialGradient id="vf6efe3" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#f9f3e7"/><stop offset=".55" stop-color="#f6efe3"/><stop offset="1" stop-color="#cdc4b9"/></radialGradient><radialGradient id="vffa62b" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#ffc16a"/><stop offset=".55" stop-color="#ffa62b"/><stop offset="1" stop-color="#d58a26"/></radialGradient><radialGradient id="vffd23f" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#ffdf78"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#d5ad36"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
 <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
 <feFlood flood-color="#fffdf8"/><feComposite in2="grown" operator="in" result="border"/>
 <feMerge result="flat"><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -17,6 +17,6 @@
 <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.08 0 0 0 -0.028" result="speck"/>
 <feComposite in="speck" in2="grown" operator="in" result="speckIn"/>
 <feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
-<ellipse cx="60" cy="190" rx="45" ry="10" fill="url(#v7a5238)"/><rect x="38" y="80" width="44" height="108" rx="6" fill="url(#vf6efe3)" stroke="#e3d5c0" stroke-width="1.7"/>
+<ellipse cx="60" cy="190" rx="45" ry="10" fill="url(#v9a5a34)"/><rect x="38" y="80" width="44" height="108" rx="6" fill="url(#vf6efe3)" stroke="#e3d5c0" stroke-width="1.7"/>
 <path d="M60 80 L60 68" stroke="#4a3a30" stroke-width="3"/>
-<path d="M60 68 C40 50 55 30 60 15 C65 30 80 50 60 68Z" fill="url(#ve2a84b)"/><path d="M60 64 C52 54 58 44 60 36 C62 44 68 54 60 64Z" fill="url(#vf3d27a)"/></g></svg>
+<path d="M60 68 C40 50 55 30 60 15 C65 30 80 50 60 68Z" fill="url(#vffa62b)"/><path d="M60 64 C52 54 58 44 60 36 C62 44 68 54 60 64Z" fill="url(#vffd23f)"/></g></svg>

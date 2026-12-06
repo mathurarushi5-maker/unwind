@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="110" viewBox="0 0 260 110"><defs><radialGradient id="vf0c6c0" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#f5d7cf"/><stop offset=".55" stop-color="#f0c6c0"/><stop offset="1" stop-color="#c9a49d"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="110" viewBox="0 0 260 110"><defs><radialGradient id="vffc2cb" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#ffd4d7"/><stop offset=".55" stop-color="#ffc2cb"/><stop offset="1" stop-color="#d5a0a6"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
 <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
 <feFlood flood-color="#fffdf8"/><feComposite in2="grown" operator="in" result="border"/>
 <feMerge result="flat"><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -14,5 +14,5 @@
 <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.08 0 0 0 -0.028" result="speck"/>
 <feComposite in="speck" in2="grown" operator="in" result="speckIn"/>
 <feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
-<path d="M15 25 L245 25 L230 55 L245 85 L15 85 L30 55Z" fill="url(#vf0c6c0)" stroke="#e1a09e" stroke-width="2.2"/>
+<path d="M15 25 L245 25 L230 55 L245 85 L15 85 L30 55Z" fill="url(#vffc2cb)" stroke="#f78696" stroke-width="2.2"/>
 <text x="130" y="64" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#4a3a30">home sweet home</text></g></svg>

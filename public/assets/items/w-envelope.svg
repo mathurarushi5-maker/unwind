@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="170" height="130" viewBox="0 0 170 130"><defs><radialGradient id="vefe4d2" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#f4ebdc"/><stop offset=".55" stop-color="#efe4d2"/><stop offset="1" stop-color="#c8bcab"/></radialGradient><radialGradient id="vc95b4f" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#da8e83"/><stop offset=".55" stop-color="#c95b4f"/><stop offset="1" stop-color="#a94e42"/></radialGradient><radialGradient id="vf0c6c0" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#f5d7cf"/><stop offset=".55" stop-color="#f0c6c0"/><stop offset="1" stop-color="#c9a49d"/></radialGradient><filter id="fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<stop offset="0" stop-color="#f4ebdc"/><stop offset=".55" stop-color="#efe4d2"/><stop offset="1" stop-color="#c8bcab"/></radialGradient><radialGradient id="vec3f3a" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#f27b74"/><stop offset=".55" stop-color="#ec3f3a"/><stop offset="1" stop-color="#c53832"/></radialGradient><radialGradient id="vffc2cb" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#ffd4d7"/><stop offset=".55" stop-color="#ffc2cb"/><stop offset="1" stop-color="#d5a0a6"/></radialGradient><filter id="fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
 <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="bump"/>
 <feDiffuseLighting in="bump" surfaceScale="9" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
 <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.856" k2="0.450" result="lit"/>
@@ -14,6 +14,6 @@
 <feComposite in="speck" in2="SourceAlpha" operator="in" result="speckIn"/>
 <feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
 <rect x="10" y="15" width="150" height="100" rx="6" fill="url(#vefe4d2)" stroke="#d6c4a9" stroke-width="1.7"/>
-<path d="M10 20 L85 75 L160 20" fill="none" stroke="#c8b393" stroke-width="3"/><circle cx="85" cy="75" r="15" fill="url(#vc95b4f)"/>
-<path d="M85 84 C75 76 76 68 81 67 C84 66 85 69 85 70 C85 69 86 66 89 67 C94 68 95 76 85 84Z" fill="url(#vf0c6c0)"/></g>
+<path d="M10 20 L85 75 L160 20" fill="none" stroke="#c8b393" stroke-width="3"/><circle cx="85" cy="75" r="15" fill="url(#vec3f3a)"/>
+<path d="M85 84 C75 76 76 68 81 67 C84 66 85 69 85 70 C85 69 86 66 89 67 C94 68 95 76 85 84Z" fill="url(#vffc2cb)"/></g>
 <ellipse cx="61.199999999999996" cy="36.400000000000006" rx="20.4" ry="7.8" fill="#fff" opacity=".5" transform="rotate(-30 61.199999999999996 36.400000000000006)"/></svg>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150"><defs><radialGradient id="vc8876a" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#daac95"/><stop offset=".55" stop-color="#c8876a"/><stop offset="1" stop-color="#a97158"/></radialGradient><radialGradient id="vfffdf8" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150"><defs><radialGradient id="vf07c4f" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#f5a483"/><stop offset=".55" stop-color="#f07c4f"/><stop offset="1" stop-color="#c96842"/></radialGradient><radialGradient id="vfffdf8" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
 <stop offset="0" stop-color="#fffcf5"/><stop offset=".55" stop-color="#fffdf8"/><stop offset="1" stop-color="#d5d0ca"/></radialGradient><radialGradient id="v4a3a30" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
 <stop offset="0" stop-color="#84776d"/><stop offset=".55" stop-color="#4a3a30"/><stop offset="1" stop-color="#44342a"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
 <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
@@ -16,7 +16,7 @@
 <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.08 0 0 0 -0.028" result="speck"/>
 <feComposite in="speck" in2="grown" operator="in" result="speckIn"/>
 <feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
-<path d="M150 110 Q195 95 180 60 Q170 90 140 95Z" fill="url(#vc8876a)" stroke="#b26d52" stroke-width="1.7"/>
-<ellipse cx="105" cy="105" rx="65" ry="35" fill="url(#vc8876a)" stroke="#b26d52" stroke-width="1.7"/>
-<path d="M30 100 L45 55 L60 80 L80 60 L82 100 Q55 125 30 100Z" fill="url(#vc8876a)" stroke="#b26d52" stroke-width="1.7"/>
+<path d="M150 110 Q195 95 180 60 Q170 90 140 95Z" fill="url(#vf07c4f)" stroke="#de5f3a" stroke-width="1.7"/>
+<ellipse cx="105" cy="105" rx="65" ry="35" fill="url(#vf07c4f)" stroke="#de5f3a" stroke-width="1.7"/>
+<path d="M30 100 L45 55 L60 80 L80 60 L82 100 Q55 125 30 100Z" fill="url(#vf07c4f)" stroke="#de5f3a" stroke-width="1.7"/>
 <path d="M32 102 Q55 118 80 102 Q60 112 32 102Z" fill="url(#vfffdf8)"/><path d="M45 88 q5 4 10 0 M65 88 q5 4 10 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/><circle cx="56" cy="100" r="3" fill="url(#v4a3a30)"/></g></svg>

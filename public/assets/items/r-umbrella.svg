@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="190" height="200" viewBox="0 0 190 200"><defs><radialGradient id="vd98c8c" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#e5afac"/><stop offset=".55" stop-color="#d98c8c"/><stop offset="1" stop-color="#b67573"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="200" viewBox="0 0 190 200"><defs><radialGradient id="vf2667a" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#f695a0"/><stop offset=".55" stop-color="#f2667a"/><stop offset="1" stop-color="#ca5765"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
 <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
 <feFlood flood-color="#fffdf8"/><feComposite in2="grown" operator="in" result="border"/>
 <feMerge result="flat"><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -14,6 +14,6 @@
 <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.08 0 0 0 -0.028" result="speck"/>
 <feComposite in="speck" in2="grown" operator="in" result="speckIn"/>
 <feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
-<path d="M95 95 L95 170 Q95 188 80 188 Q68 188 68 175" stroke="#5b3b27" stroke-width="7" fill="none"/>
-<path d="M15 95 Q95 -10 175 95 Q155 80 135 95 Q115 80 95 95 Q75 80 55 95 Q35 80 15 95Z" fill="url(#vd98c8c)" stroke="#b86f5e" stroke-width="1.7"/>
-<path d="M95 30 Q70 60 55 95 M95 30 Q120 60 135 95" stroke="#a65f45" stroke-width="2" fill="none"/></g></svg>
+<path d="M95 95 L95 170 Q95 188 80 188 Q68 188 68 175" stroke="#6b3b22" stroke-width="7" fill="none"/>
+<path d="M15 95 Q95 -10 175 95 Q155 80 135 95 Q115 80 95 95 Q75 80 55 95 Q35 80 15 95Z" fill="url(#vf2667a)" stroke="#df5849" stroke-width="1.7"/>
+<path d="M95 30 Q70 60 55 95 M95 30 Q120 60 135 95" stroke="#d4502f" stroke-width="2" fill="none"/></g></svg>

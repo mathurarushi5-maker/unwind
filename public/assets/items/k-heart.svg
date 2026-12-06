@@ -13,5 +13,5 @@
 <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.08 0 0 0 -0.028" result="speck"/>
 <feComposite in="speck" in2="grown" operator="in" result="speckIn"/>
 <feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="gh" width="20" height="20" patternUnits="userSpaceOnUse">
-<rect width="20" height="20" fill="#fffdf8"/><rect width="10" height="20" fill="#d98c8c" opacity=".45"/><rect width="20" height="10" fill="#d98c8c" opacity=".45"/></pattern></defs>
-<path d="M85 145 C20 100 15 55 45 38 C65 27 80 40 85 52 C90 40 105 27 125 38 C155 55 150 100 85 145Z" fill="url(#gh)" stroke="#d98c8c" stroke-width="4"/></g></svg>
+<rect width="20" height="20" fill="#fffdf8"/><rect width="10" height="20" fill="#f2667a" opacity=".45"/><rect width="20" height="10" fill="#f2667a" opacity=".45"/></pattern></defs>
+<path d="M85 145 C20 100 15 55 45 38 C65 27 80 40 85 52 C90 40 105 27 125 38 C155 55 150 100 85 145Z" fill="url(#gh)" stroke="#f2667a" stroke-width="4"/></g></svg>

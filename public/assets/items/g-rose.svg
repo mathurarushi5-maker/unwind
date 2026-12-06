@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150" height="200" viewBox="0 0 150 200"><defs><radialGradient id="v9bb08a" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#bbc8ab"/><stop offset=".55" stop-color="#9bb08a"/><stop offset="1" stop-color="#859272"/></radialGradient><radialGradient id="vd98c8c" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#e5afac"/><stop offset=".55" stop-color="#d98c8c"/><stop offset="1" stop-color="#b67573"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="200" viewBox="0 0 150 200"><defs><radialGradient id="v86c86f" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#add898"/><stop offset=".55" stop-color="#86c86f"/><stop offset="1" stop-color="#74a55c"/></radialGradient><radialGradient id="vf2667a" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#f695a0"/><stop offset=".55" stop-color="#f2667a"/><stop offset="1" stop-color="#ca5765"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
 <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
 <feFlood flood-color="#fffdf8"/><feComposite in2="grown" operator="in" result="border"/>
 <feMerge result="flat"><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -15,7 +15,7 @@
 <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.08 0 0 0 -0.028" result="speck"/>
 <feComposite in="speck" in2="grown" operator="in" result="speckIn"/>
 <feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
-<path d="M75 190 Q70 130 75 90" stroke="#6f8a5b" stroke-width="5" fill="none"/>
-<path d="M73 140 Q40 130 35 105 Q60 110 73 140Z M77 125 Q110 120 118 95 Q92 98 77 125Z" fill="url(#v9bb08a)" stroke="#7e976b" stroke-width="1.1"/>
-<circle cx="75" cy="60" r="42" fill="url(#vd98c8c)" stroke="#b86f5e" stroke-width="1.7"/>
-<path d="M75 60 m-8 0 a8 8 0 1 1 16 0 a16 16 0 1 1 -24 -10 M50 40 Q75 25 100 40 M42 70 Q75 100 108 70" fill="none" stroke="#a65f45" stroke-width="3"/></g></svg>
+<path d="M75 190 Q70 130 75 90" stroke="#4fa356" stroke-width="5" fill="none"/>
+<path d="M73 140 Q40 130 35 105 Q60 110 73 140Z M77 125 Q110 120 118 95 Q92 98 77 125Z" fill="url(#v86c86f)" stroke="#62b05f" stroke-width="1.1"/>
+<circle cx="75" cy="60" r="42" fill="url(#vf2667a)" stroke="#df5849" stroke-width="1.7"/>
+<path d="M75 60 m-8 0 a8 8 0 1 1 16 0 a16 16 0 1 1 -24 -10 M50 40 Q75 25 100 40 M42 70 Q75 100 108 70" fill="none" stroke="#d4502f" stroke-width="3"/></g></svg>

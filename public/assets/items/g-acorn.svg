@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="170" viewBox="0 0 120 170"><defs><radialGradient id="ve2a84b" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#ebc280"/><stop offset=".55" stop-color="#e2a84b"/><stop offset="1" stop-color="#bd8c3f"/></radialGradient><radialGradient id="v7a5238" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
-<stop offset="0" stop-color="#a58873"/><stop offset=".55" stop-color="#7a5238"/><stop offset="1" stop-color="#6a4730"/></radialGradient><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="170"><stop offset="0" stop-color="#f3dc9b"/><stop offset=".45" stop-color="#c9a45c"/><stop offset=".7" stop-color="#8f6d2e"/><stop offset="1" stop-color="#d9bb72"/></linearGradient><filter id="fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="170" viewBox="0 0 120 170"><defs><radialGradient id="vffa62b" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#ffc16a"/><stop offset=".55" stop-color="#ffa62b"/><stop offset="1" stop-color="#d58a26"/></radialGradient><radialGradient id="v9a5a34" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#ba8d70"/><stop offset=".55" stop-color="#9a5a34"/><stop offset="1" stop-color="#844d2d"/></radialGradient><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="170"><stop offset="0" stop-color="#f3dc9b"/><stop offset=".45" stop-color="#c9a45c"/><stop offset=".7" stop-color="#8f6d2e"/><stop offset="1" stop-color="#d9bb72"/></linearGradient><filter id="fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
 <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="bump"/>
 <feDiffuseLighting in="bump" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
 <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.778" k2="0.500" result="lit"/>
@@ -14,7 +14,7 @@
 <feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="60" cy="9" r="7" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
 <line x1="60" y1="16" x2="60" y2="30" stroke="#b8924a" stroke-width="3"/>
-<path d="M60 30 L60 45" stroke="#5b3b27" stroke-width="5"/>
-<path d="M36 80 Q36 135 60 140 Q84 135 84 80Z" fill="url(#ve2a84b)" stroke="#9e703f" stroke-width="1.7"/>
-<path d="M28 80 Q30 45 60 45 Q90 45 92 80Z" fill="url(#v7a5238)" stroke="#66432d" stroke-width="1.7"/>
-<path d="M38 70 L82 70 M45 60 L75 60" stroke="#5b3b27" stroke-width="2"/></g></svg>
+<path d="M60 30 L60 45" stroke="#6b3b22" stroke-width="5"/>
+<path d="M36 80 Q36 135 60 140 Q84 135 84 80Z" fill="url(#vffa62b)" stroke="#bd7531" stroke-width="1.7"/>
+<path d="M28 80 Q30 45 60 45 Q90 45 92 80Z" fill="url(#v9a5a34)" stroke="#7b4628" stroke-width="1.7"/>
+<path d="M38 70 L82 70 M45 60 L75 60" stroke="#6b3b22" stroke-width="2"/></g></svg>
