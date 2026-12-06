@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Original artwork for Unwind. CC0 1.0 — watercolor washes on cold-press paper. -->
+  <defs>
+    <filter id="wash" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="120" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="14" result="soft"/>
+      <!-- pigment pools at the edge of a dried wash -->
+      <feMorphology in="d" operator="erode" radius="10" result="inner"/>
+      <feComposite in="d" in2="inner" operator="out" result="ring"/>
+      <feGaussianBlur in="ring" stdDeviation="4" result="ringSoft"/>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="ringSoft"/></feMerge>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3"/>
+      <feColorMatrix values="0 0 0 0 0.42  0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 -1.1 0.62"/>
+    </filter>
+    <filter id="tooth" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11" result="t"/>
+      <feDiffuseLighting in="t" surfaceScale="1.6" lighting-color="#fffaf0" result="lit">
+        <feDistantLight azimuth="235" elevation="58"/>
+      </feDiffuseLighting>
+      <feColorMatrix in="lit" values="0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0 0.2  -0.6 0 0 0 0.5"/>
+    </filter>
+    <filter id="speck"><feGaussianBlur stdDeviation="0.6"/></filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#fffaf0"/>
+
+  <g filter="url(#wash)">
+    <ellipse cx="160" cy="120" rx="330" ry="210" fill="#ffb3bf" opacity="0.5"/>
+    <ellipse cx="1430" cy="150" rx="300" ry="230" fill="#ffd66b" opacity="0.42"/>
+    <ellipse cx="1500" cy="860" rx="360" ry="240" fill="#8fcaf2" opacity="0.38"/>
+    <ellipse cx="120" cy="880" rx="320" ry="220" fill="#a8dc8c" opacity="0.4"/>
+    <ellipse cx="820" cy="1040" rx="300" ry="140" fill="#c6aef5" opacity="0.3"/>
+    <ellipse cx="900" cy="-40" rx="260" ry="120" fill="#ffc49a" opacity="0.32"/>
+  </g>
+
+  <g filter="url(#speck)">
+    <g fill="#ff7a8c" opacity="0.45">
+      <circle cx="420" cy="210" r="5"/><circle cx="452" cy="182" r="2.5"/><circle cx="388" cy="246" r="3"/>
+      <circle cx="1180" cy="760" r="4"/><circle cx="1214" cy="790" r="2"/>
+    </g>
+    <g fill="#4fa3e3" opacity="0.4">
+      <circle cx="1300" cy="380" r="4.5"/><circle cx="1332" cy="404" r="2.2"/><circle cx="1270" cy="352" r="2"/>
+      <circle cx="300" cy="660" r="3.5"/>
+    </g>
+    <g fill="#ffb21f" opacity="0.5">
+      <circle cx="660" cy="90" r="3.5"/><circle cx="690" cy="112" r="2"/>
+      <circle cx="560" cy="900" r="4"/><circle cx="1010" cy="940" r="2.5"/>
+    </g>
+    <g fill="#6fbf5a" opacity="0.45">
+      <circle cx="1050" cy="120" r="3"/><circle cx="220" cy="430" r="2.8"/><circle cx="246" cy="452" r="1.8"/>
+    </g>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#tooth)"/>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.18"/>
+</svg>

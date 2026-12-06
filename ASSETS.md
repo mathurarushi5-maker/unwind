@@ -67,3 +67,9 @@ Always record the exact page URL and license of each image you use.
 | tote | Canvas tote bag | 700×900 | `public/assets/surfaces/tote.svg` | Original (generator) | CC0-1.0 |
 
 The app icon `public/icon.svg` is also original, CC0-1.0.
+
+## Backdrop
+
+| File | Description | Source | License |
+|---|---|---|---|
+| `public/assets/backdrop-watercolor.svg` | Watercolor washes on cold-press paper (page background) | Original (hand-written SVG) | CC0-1.0 |
