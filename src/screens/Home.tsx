@@ -1,4 +1,4 @@
-import { assetUrl, ITEMS, PACKS, SURFACES, surfaceById } from '../assets/manifest';
+import { assetUrl, ITEMS, PACKS, roomColor, SURFACES, surfaceById } from '../assets/manifest';
 import { Icon } from '../components/Icon';
 import { isLevelOpen, LEVELS } from '../levels';
 import { useGame } from '../store';
@@ -39,7 +39,7 @@ export function Home({ onOpenLevel, onOpenFree }: Props) {
               <li key={level.id} className={`chapter${open ? '' : ' chapter--locked'}${done ? ' chapter--done' : ''}`}>
                 <button className="chapter-btn" disabled={!open} onClick={() => onOpenLevel(level.id)}>
                   <span className="polaroid" style={{ rotate: `${[-3, 2.5, -1.5][i]}deg` }}>
-                    <img src={assetUrl(surface.file)} alt="" />
+                    <img src={assetUrl(surface.file)} alt="" style={{ background: roomColor(surface.id) }} />
                   </span>
                   <span className="chapter-text">
                     <span className="chapter-title">{level.title}</span>
@@ -73,7 +73,7 @@ export function Home({ onOpenLevel, onOpenFree }: Props) {
           {SURFACES.map((s) => (
             <li key={s.id}>
               <button className="surface-btn" onClick={() => onOpenFree(s.id)}>
-                <span className="surface-thumb">
+                <span className="surface-thumb" style={{ background: roomColor(s.id) }}>
                   <img src={assetUrl(s.file)} alt="" />
                 </span>
                 <span>{s.name}</span>

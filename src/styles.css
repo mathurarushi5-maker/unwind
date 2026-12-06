@@ -40,8 +40,9 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--linen);
-  /* watercolor washes on cold-press paper */
-  background-image: url('/assets/backdrop-watercolor.svg');
+  /* kraft parcel paper with faint rubber stamps */
+  background-color: #e3c393;
+  background-image: url('/assets/backdrop-kraft.svg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -187,7 +188,7 @@ button {
   content: '';
   flex: 1;
   height: 0;
-  border-top: 2px dashed var(--line);
+  border-top: 2px dashed rgb(59 42 34 / 0.28);
 }
 .section-note {
   color: var(--ink-soft);
@@ -269,15 +270,6 @@ button {
   object-fit: contain;
   background: var(--cream);
   border-radius: 2px;
-}
-.chapter:nth-child(1) .polaroid img {
-  background: #ffe3e6;
-}
-.chapter:nth-child(2) .polaroid img {
-  background: #def0ff;
-}
-.chapter:nth-child(3) .polaroid img {
-  background: #fff1c2;
 }
 .chapter-text {
   display: grid;
@@ -408,7 +400,7 @@ button {
 .home-foot {
   margin-top: 4rem;
   padding-top: 1.5rem;
-  border-top: 2px dashed var(--line);
+  border-top: 2px dashed rgb(59 42 34 / 0.28);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -431,7 +423,15 @@ button {
 
 /* ---------- Decorate ---------- */
 .decorate {
+  --room: #f9a99d;
   height: 100dvh;
+  /* each room: one flat colour, paper grain, and a soft pool of light on the object */
+  background:
+    url('/assets/grain.svg'),
+    radial-gradient(ellipse 70% 65% at 38% 55%, rgb(255 255 255 / 0.32), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgb(59 42 34 / 0.12)),
+    var(--room);
+  transition: background-color 0.6s ease;
   display: grid;
   grid-template-rows: auto 1fr;
   overflow: hidden;
@@ -500,7 +500,8 @@ button {
   cursor: default;
 }
 .tool--accent {
-  color: var(--clay);
+  color: var(--clay-deep);
+  background: rgb(255 251 242 / 0.85);
 }
 
 .board-wrap {

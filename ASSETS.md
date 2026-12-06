@@ -72,4 +72,5 @@ The app icon `public/icon.svg` is also original, CC0-1.0.
 
 | File | Description | Source | License |
 |---|---|---|---|
-| `public/assets/backdrop-watercolor.svg` | Watercolor washes on cold-press paper (page background) | Original (hand-written SVG) | CC0-1.0 |
+| `public/assets/backdrop-kraft.svg` | Kraft parcel paper with faint rubber stamps (home background) | Original (hand-written SVG) | CC0-1.0 |
+| `public/assets/grain.svg` | Tileable paper grain over each room's colour (`ROOM_COLORS` in `src/assets/manifest.ts`) | Original (hand-written SVG) | CC0-1.0 |

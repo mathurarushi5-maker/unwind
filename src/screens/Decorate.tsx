@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { assetUrl, ITEMS, itemById, packById, surfaceById } from '../assets/manifest';
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
+import { assetUrl, ITEMS, itemById, packById, roomColor, surfaceById } from '../assets/manifest';
 import { Board, type BoardHandle } from '../components/Board';
 import { Icon } from '../components/Icon';
 import { Tray } from '../components/Tray';
@@ -143,7 +143,7 @@ export function Decorate({ target, onExit, onOpenLevel }: Props) {
   const alreadyDone = level ? completed.includes(level.id) : false;
 
   return (
-    <div className="decorate">
+    <div className="decorate" style={{ '--room': roomColor(surface.id) } as CSSProperties}>
       <header className="decorate-head">
         <button className="icon-btn" onClick={onExit} aria-label="Back to the cottage">
           <Icon name="back" />

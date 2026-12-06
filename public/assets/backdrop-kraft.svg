@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Original artwork for Unwind. CC0 1.0 — kraft parcel paper with faint rubber stamps. -->
+  <defs>
+    <filter id="fibre" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.18" numOctaves="3" seed="5"/>
+      <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.16  0 0 0 -1.4 0.78"/>
+    </filter>
+    <filter id="mottle" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004" numOctaves="3" seed="9"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.8  0 0 0 -1.6 0.9"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 -1.2 0.66"/>
+    </filter>
+    <!-- uneven ink pressure, like a well-loved rubber stamp -->
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="8" result="p"/>
+      <feColorMatrix in="p" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -0.9" result="pm"/>
+      <feComposite in="d" in2="pm" operator="in"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#e3c393"/>
+  <rect width="1600" height="1000" filter="url(#mottle)"/>
+  <rect width="1600" height="1000" filter="url(#fibre)" opacity="0.5"/>
+
+  <g filter="url(#ink)" font-family="Georgia, 'Times New Roman', serif" font-weight="700">
+    <!-- postmark -->
+    <g transform="translate(1340 170) rotate(-14)" fill="none" stroke="#9c3b26" stroke-opacity="0.32" stroke-width="5">
+      <circle r="92"/><circle r="70" stroke-width="2.5"/>
+      <path d="M110 -30 q30 -18 60 0 t60 0 t60 0 M110 0 q30 -18 60 0 t60 0 t60 0 M110 30 q30 -18 60 0 t60 0 t60 0"/>
+      <text text-anchor="middle" y="-26" font-size="22" letter-spacing="4" fill="#9c3b26" fill-opacity="0.32" stroke="none">COTTAGE</text>
+      <text text-anchor="middle" y="10" font-size="30" fill="#9c3b26" fill-opacity="0.32" stroke="none">✿</text>
+      <text text-anchor="middle" y="44" font-size="22" letter-spacing="4" fill="#9c3b26" fill-opacity="0.32" stroke="none">POST</text>
+    </g>
+    <!-- handle with care -->
+    <g transform="translate(150 820) rotate(8)" fill="#2f6a8f" fill-opacity="0.26">
+      <rect x="-10" y="-46" width="330" height="70" rx="6" fill="none" stroke="#2f6a8f" stroke-opacity="0.26" stroke-width="5"/>
+      <text x="155" y="2" text-anchor="middle" font-size="34" letter-spacing="6">WITH CARE</text>
+    </g>
+    <!-- fragile wine-glass mark -->
+    <g transform="translate(1450 760) rotate(-6)" fill="none" stroke="#9c3b26" stroke-opacity="0.24" stroke-width="5" stroke-linecap="round">
+      <path d="M-26 -60 h52 q0 52 -26 62 q-26 -10 -26 -62z M0 2 v44 M-20 48 h40"/>
+    </g>
+    <!-- little stars -->
+    <g fill="#c27a1a" fill-opacity="0.3">
+      <path transform="translate(260 180) rotate(12)" d="M0 -22 L6 -6 L22 -6 L9 4 L14 20 L0 10 L-14 20 L-9 4 L-22 -6 L-6 -6z"/>
+      <path transform="translate(1180 920) rotate(-20) scale(.8)" d="M0 -22 L6 -6 L22 -6 L9 4 L14 20 L0 10 L-14 20 L-9 4 L-22 -6 L-6 -6z"/>
+      <path transform="translate(820 60) scale(.6)" d="M0 -22 L6 -6 L22 -6 L9 4 L14 20 L0 10 L-14 20 L-9 4 L-22 -6 L-6 -6z"/>
+    </g>
+    <!-- airmail-ish dashed edge -->
+    <g transform="translate(70 380) rotate(-90)" stroke-width="10" stroke-opacity="0.22">
+      <path d="M0 0 h240" stroke="#c84a3a" stroke-dasharray="26 26"/>
+      <path d="M26 0 h240" stroke="#2f6a8f" stroke-dasharray="26 26"/>
+    </g>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.2"/>
+</svg>
