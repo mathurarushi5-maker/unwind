@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="180" viewBox="0 0 150 180">
+<defs><filter id="diecut" x="-20%" y="-20%" width="140%" height="140%">
+<feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
+<feFlood flood-color="#fffdf8"/><feComposite in2="grown" operator="in" result="border"/>
+<feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#diecut)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 15 L21 21 L27 15 L33 21 L39 15 L45 21 L51 15 L57 21 L63 15 L69 21 L75 15 L81 21 L87 15 L93 21 L99 15 L105 21 L111 15 L117 21 L123 15 L129 21 L135 15 L129 21 L135 27 L129 33 L135 39 L129 45 L135 51 L129 57 L135 63 L129 69 L135 75 L129 81 L135 87 L129 93 L135 99 L129 105 L135 111 L129 117 L135 123 L129 129 L135 135 L129 141 L135 147 L129 153 L135 159 L129 165 L135 171 L129 159 L123 165 L117 159 L111 165 L105 159 L99 165 L93 159 L87 165 L81 159 L75 165 L69 159 L63 165 L57 159 L51 165 L45 159 L39 165 L33 159 L27 165 L21 159 L15 165 L21 159 L15 153 L21 147 L15 141 L21 135 L15 129 L21 123 L15 117 L21 111 L15 105 L21 99 L15 93 L21 87 L15 81 L21 75 L15 69 L21 63 L15 57 L21 51 L15 45 L21 39 L15 33 L21 27 L15 21 L21 15 L15 9Z" fill="#fbf7ef" stroke="#d8c7ad" stroke-width="2"/>
+<rect x="30" y="30" width="90" height="105" fill="#9bb08a"/><path d="M30 135 L60 80 L80 105 L95 85 L120 135Z" fill="#6f8a5b"/><circle cx="95" cy="55" r="10" fill="#f3d27a"/>
+<text x="75" y="154" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#4a3a30">2¢ meadow post</text></g></svg>

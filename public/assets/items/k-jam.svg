@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="170" viewBox="0 0 140 170">
+<defs><filter id="diecut" x="-20%" y="-20%" width="140%" height="140%">
+<feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
+<feFlood flood-color="#fffdf8"/><feComposite in2="grown" operator="in" result="border"/>
+<feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#diecut)" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="gj" width="20" height="20" patternUnits="userSpaceOnUse">
+<rect width="20" height="20" fill="#fffdf8"/><rect width="10" height="20" fill="#c95b4f" opacity=".45"/><rect width="20" height="10" fill="#c95b4f" opacity=".45"/></pattern></defs>
+<rect x="30" y="55" width="80" height="100" rx="16" fill="#c95b4f" stroke="#a65f45" stroke-width="3"/>
+<rect x="38" y="90" width="64" height="38" rx="6" fill="#fbf7ef"/><text x="70" y="115" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#4a3a30">jam</text>
+<path d="M22 50 Q70 20 118 50 L112 62 Q70 45 28 62Z" fill="url(#gj)" stroke="#c95b4f" stroke-width="2"/></g></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1000" viewBox="0 0 700 1000">
+<defs><linearGradient id="fr" x1="0" x2="1"><stop offset="0" stop-color="#efe4cf"/><stop offset=".55" stop-color="#f8f1e2"/><stop offset="1" stop-color="#e5d6bc"/></linearGradient></defs>
+<rect x="40" y="20" width="620" height="960" rx="80" fill="url(#fr)" stroke="#d3c09f" stroke-width="6"/>
+<path d="M45 330 L655 330" stroke="#d3c09f" stroke-width="5"/>
+<rect x="590" y="120" width="26" height="160" rx="13" fill="#c9cfd2" stroke="#9aa3a8" stroke-width="3"/><rect x="590" y="400" width="26" height="240" rx="13" fill="#c9cfd2" stroke="#9aa3a8" stroke-width="3"/>
+<text x="350" y="935" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#c2a57d">Cottage</text></svg>
