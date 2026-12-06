@@ -30,10 +30,10 @@ export const ITEMS = data.items as ItemAsset[];
 export const SURFACES = data.surfaces as SurfaceAsset[];
 
 export const PACKS: Pack[] = [
-  { id: 'kitchen', name: "Grandma's kitchen", blurb: 'Fruit magnets, a gingham heart and a little teacup.' },
-  { id: 'garden', name: 'Pressed garden', blurb: 'Ferns, lavender, roses and the bees that love them.' },
-  { id: 'woodland', name: 'Woodland post', blurb: 'Stamps, washi tape, a sleepy fox and a brass bell.' },
-  { id: 'rainy', name: 'Rainy day', blurb: 'Cocoa, a stack of books and a cat at the window.' },
+  { id: 'kitchen', name: "Grandma's kitchen", blurb: 'Fruit magnets, toast, a cupcake and a little teacup.' },
+  { id: 'garden', name: 'Pressed garden', blurb: 'Tulips, a pond frog, a lucky clover and busy bees.' },
+  { id: 'woodland', name: 'Woodland post', blurb: 'A sleepy fox, an owl, a hedgehog and a tiny cottage.' },
+  { id: 'rainy', name: 'Rainy day', blurb: 'Cocoa, a rainbow, rain boots and a cat at the window.' },
 ];
 
 export const itemById = new Map(ITEMS.map((i) => [i.id, i]));
@@ -44,13 +44,13 @@ export const assetUrl = (file: string) => `${import.meta.env.BASE_URL}${file}`;
 
 /** Each room sits on its own flat colour, picked to set off the object on it. */
 export const ROOM_COLORS: Record<string, string> = {
-  fridge: '#f9a99d',
-  notebook: '#b4d99c',
-  desk: '#a6cdee',
-  wall: '#ffd56e',
-  almirah: '#ffc39a',
-  laptop: '#cbb6f4',
-  phone: '#ffb3c4',
-  tote: '#93d6cb',
+  fridge: '#ffc6d3',
+  notebook: '#c8efb8',
+  desk: '#c4e4ff',
+  wall: '#dccbf7',
+  almirah: '#bfe6f5',
+  laptop: '#ffe48f',
+  phone: '#c8efdc',
+  tote: '#ffd2b0',
 };
-export const roomColor = (surfaceId: string) => ROOM_COLORS[surfaceId] ?? '#f9a99d';
+export const roomColor = (surfaceId: string) => ROOM_COLORS[surfaceId] ?? '#ffc6d3';

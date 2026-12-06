@@ -19,7 +19,7 @@ export function Home({ onOpenLevel, onOpenFree }: Props) {
     <div className="home">
       <header className="home-head">
         <h1 className="brand">Unwind</h1>
-        <p className="handwritten tagline">a little cottage to slow down in</p>
+        <p className="handwritten tagline">a cosy little place to slow down</p>
         <p className="lede">
           Decorate a fridge, a journal and a desk with stickers, magnets and charms. There are no timers and nothing to get
           wrong. Finish a room to open a new pack of keepsakes.
@@ -38,13 +38,14 @@ export function Home({ onOpenLevel, onOpenFree }: Props) {
             return (
               <li key={level.id} className={`chapter${open ? '' : ' chapter--locked'}${done ? ' chapter--done' : ''}`}>
                 <button className="chapter-btn" disabled={!open} onClick={() => onOpenLevel(level.id)}>
-                  <span className="polaroid" style={{ rotate: `${[-3, 2.5, -1.5][i]}deg` }}>
-                    <img src={assetUrl(surface.file)} alt="" style={{ background: roomColor(surface.id) }} />
+                  <span className="card-art" style={{ background: roomColor(surface.id) }}>
+                    <span className="chapter-num">{i + 1}</span>
+                    <img src={assetUrl(surface.file)} alt="" />
                   </span>
                   <span className="chapter-text">
                     <span className="chapter-title">{level.title}</span>
                     <span className="chapter-prompt handwritten">{level.prompt}</span>
-                    <span className="chapter-status">
+                    <span className={`chapter-status pill${done ? ' pill--done' : open ? ' pill--open' : ''}`}>
                       {done ? (
                         <>
                           <Icon name="check" size={16} /> Finished · open to keep decorating

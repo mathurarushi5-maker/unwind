@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="170" viewBox="0 0 120 170"><defs><filter id="enamel" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="fat"/><feFlood flood-color="#4a2f2a"/><feComposite in2="fat" operator="in" result="rim"/>
+<feMerge><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#enamel)" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="60" cy="10" r="7" fill="none" stroke="#4a2f2a" stroke-width="7"/><circle cx="60" cy="10" r="7" fill="none" stroke="#f7c94f" stroke-width="3"/>
+<line x1="60" y1="17" x2="60" y2="32" stroke="#4a2f2a" stroke-width="7"/><line x1="60" y1="17" x2="60" y2="32" stroke="#f7c94f" stroke-width="3"/>
+
+<path d="M42 70 V56 Q42 38 60 38 Q78 38 78 56 V70" fill="none" stroke="#4a2f2a" stroke-width="13"/><path d="M42 70 V56 Q42 38 60 38 Q78 38 78 56 V70" fill="none" stroke="#f7c94f" stroke-width="7"/>
+<path d="M60 144 C18 116 14 82 34 70 C48 62 58 70 60 78 C62 70 72 62 86 70 C106 82 102 116 60 144Z" fill="#ff8fa6" stroke="#4a2f2a" stroke-width="3.5"/>
+<circle cx="60" cy="100" r="7" fill="#4a2f2a"/><path d="M57 102 L55 118 H65 L63 102Z" fill="#4a2f2a"/></g></svg>

@@ -1,33 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="900" viewBox="0 0 700 900"><defs><pattern id="canvasW" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#efe2c8"/><path d="M0 1 H5 M0 3.5 H5" stroke="#dcc9a4" stroke-width="1" opacity=".6"/><path d="M1.5 0 V5 M4 0 V5" stroke="#f8efdd" stroke-width=".8" opacity=".7"/></pattern>
-<linearGradient id="hem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a10" stop-opacity="0.18"/><stop offset="0.6" stop-color="#2b1a10" stop-opacity="0.04"/><stop offset="1" stop-color="#2b1a10" stop-opacity="0"/></linearGradient>
-<filter id="bag" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14" result="bump"/>
-<feDiffuseLighting in="bump" surfaceScale="7" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
-<feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.622" k2="0.600" result="lit"/>
-<feComposite in="lit" in2="SourceAlpha" operator="in" result="litIn"/>
-<feSpecularLighting in="bump" surfaceScale="7" specularConstant="0.12" specularExponent="12" lighting-color="#fffaf0" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
-<feComposite in="sp" in2="SourceAlpha" operator="in" result="spIn"/>
-<feComposite in="litIn" in2="spIn" operator="arithmetic" k2="1" k3="1" result="glossy"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
-<feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 -0.000" result="speck"/>
-<feComposite in="speck" in2="SourceAlpha" operator="in" result="speckIn"/>
-<feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter><filter id="strapLight" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="bump"/>
-<feDiffuseLighting in="bump" surfaceScale="5" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
-<feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.700" k2="0.550" result="lit"/>
-<feComposite in="lit" in2="SourceAlpha" operator="in" result="litIn"/>
-<feSpecularLighting in="bump" surfaceScale="5" specularConstant="0.15" specularExponent="12" lighting-color="#fffaf0" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
-<feComposite in="sp" in2="SourceAlpha" operator="in" result="spIn"/>
-<feComposite in="litIn" in2="spIn" operator="arithmetic" k2="1" k3="1" result="glossy"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
-<feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 -0.000" result="speck"/>
-<feComposite in="speck" in2="SourceAlpha" operator="in" result="speckIn"/>
-<feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter>
-<filter id="cotton" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-<feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="2" result="n"/>
-<feColorMatrix in="n" type="matrix" values="0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0.168 0 0 0 -0.067" result="a"/>
-<feComposite in="a" in2="SourceAlpha" operator="in" result="ai"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ai"/></feMerge></filter><filter id="fold" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="ds" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2b1a10" flood-opacity="0.3"/></filter></defs><g filter="url(#strapLight)"><path d="M200 270 Q190 40 350 40 Q510 40 500 270" stroke="#c7ad7e" stroke-width="44" fill="none"/><path d="M200 270 Q190 40 350 40 Q510 40 500 270" stroke="#f6ecd6" stroke-width="36" stroke-dasharray="6 6" fill="none"/><path d="M200 270 Q190 40 350 40 Q510 40 500 270" stroke="#ddc79d" stroke-width="32" fill="none"/></g>
-<g filter="url(#ds)"><g filter="url(#bag)"><path d="M60 240 L640 240 L620 880 L80 880Z" fill="url(#canvasW)" filter="url(#cotton)"/></g></g>
-<path d="M60 240 L640 240 L638 300 L62 300Z" fill="url(#hem)"/>
-<path d="M64 288 L636 288" stroke="#bfa57a" stroke-width="2" stroke-dasharray="10 7"/><path d="M78 860 L622 860" stroke="#bfa57a" stroke-width="2" stroke-dasharray="10 7" opacity=".7"/>
-<g filter="url(#fold)"><path d="M230 300 Q250 600 210 870 L250 870 Q290 600 260 300Z" fill="#6b5134" opacity=".09"/><path d="M470 300 Q440 600 480 870 L520 870 Q480 600 500 300Z" fill="#6b5134" opacity=".08"/>
-<path d="M300 320 Q330 600 300 860 L340 860 Q360 600 330 320Z" fill="#fff" opacity=".18"/></g>
-<rect x="180" y="246" width="40" height="40" fill="none" stroke="#bfa57a" stroke-width="2"/><path d="M180 246 L220 286 M220 246 L180 286" stroke="#bfa57a" stroke-width="2"/><rect x="480" y="246" width="40" height="40" fill="none" stroke="#bfa57a" stroke-width="2"/><path d="M480 246 L520 286 M520 246 L480 286" stroke="#bfa57a" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="900" viewBox="0 0 700 900"><defs><filter id="pop" x="-5%" y="-5%" width="115%" height="115%"><feFlood flood-color="#4a2f2a" flood-opacity=".22"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="12" dy="16"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#pop)" stroke="#4a2f2a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M200 260 V150 Q200 60 350 60 Q500 60 500 150 V260" fill="none" stroke-width="40"/>
+<path d="M200 260 V150 Q200 60 350 60 Q500 60 500 150 V260" fill="none" stroke="#ffc35c" stroke-width="26"/>
+<path d="M70 240 H630 L600 860 Q600 880 580 880 H120 Q100 880 100 860Z" fill="#fff1dc"/>
+<path d="M100 280 H600" fill="none" stroke-width="4" stroke-dasharray="14 12"/>
+<rect x="420" y="610" width="140" height="160" rx="22" fill="#ffc6d3"/>
+<path d="M420 650 H560" fill="none" stroke-width="4" stroke-dasharray="10 10"/></g></svg>

@@ -1,10 +1,12 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import Konva from 'konva';
-import { Circle, Group, Image as KImage, Layer, Line, Rect, Stage, Transformer } from 'react-konva';
+import { Circle, Group, Image as KImage, Layer, Line, Stage, Transformer } from 'react-konva';
 import { useRaster } from '../lib/useRaster';
 import { assetUrl, itemById, type ItemAsset, type SurfaceAsset } from '../assets/manifest';
 import { play } from '../lib/sound';
 import type { Placed } from '../store';
+
+const INK = '#4a2f2a';
 
 const MAGNET_GRID = 24;
 const CHARM_DROP = 26;
@@ -111,20 +113,6 @@ export const Board = forwardRef<BoardHandle, BoardProps>(function Board(
         <Stage ref={stageRef} width={size.w} height={size.h} onMouseDown={handleStagePointer} onTouchStart={handleStagePointer}>
           <Layer>
             <Group x={offX} y={offY} scaleX={fit} scaleY={fit}>
-              <Rect
-                x={surface.width * 0.04}
-                y={surface.height * 0.03}
-                width={surface.width * 0.92}
-                height={surface.height * 0.95}
-                cornerRadius={40}
-                fill="#5b3b27"
-                opacity={0.22}
-                shadowColor="#3b2a20"
-                shadowBlur={60}
-                shadowOffsetY={24}
-                shadowOpacity={0.5}
-                listening={false}
-              />
               {surfaceImg && <KImage name="surface" image={surfaceImg} width={surface.width} height={surface.height} />}
               {items.map((item) => {
                 const asset = itemById.get(item.assetId);
@@ -149,9 +137,9 @@ export const Board = forwardRef<BoardHandle, BoardProps>(function Board(
               rotationSnapTolerance={4}
               anchorSize={size.w < 520 ? 18 : 12}
               anchorCornerRadius={9}
-              anchorFill="#fffdf8"
-              anchorStroke="#e8543a"
-              borderStroke="#e8543a"
+              anchorFill="#ffc6d3"
+              anchorStroke={INK}
+              borderStroke={INK}
               borderDash={[6, 4]}
               rotateAnchorOffset={size.w < 520 ? 34 : 28}
               padding={6}
@@ -207,18 +195,18 @@ function ItemNode({ item, asset, register, onSelect, onChange }: ItemNodeProps) 
     };
   }, [isCharm, img]);
 
-  const shadow = isMagnet
-    ? { shadowBlur: 10, shadowOffsetY: 6, shadowOpacity: 0.38 }
-    : { shadowBlur: 4, shadowOffsetY: 2, shadowOpacity: 0.22 };
+  // Hard, offset "sticker book" shadows; they lengthen when an item is lifted.
+  const shadow = { shadowBlur: 0, shadowOffsetX: 4, shadowOffsetY: 5, shadowOpacity: isMagnet ? 0.24 : 0.18 };
+  const lifted = { shadowOffsetX: 9, shadowOffsetY: 13, shadowOpacity: 0.22 };
 
   const handleDragStart = () => {
     onSelect();
     const body = bodyRef.current;
     if (asset.type === 'sticker' && body) {
       play('peel');
-      body.to({ scaleX: 1.07, scaleY: 1.07, skewX: 0.08, shadowBlur: 22, shadowOffsetY: 16, shadowOpacity: 0.32, duration: 0.14 });
+      body.to({ scaleX: 1.07, scaleY: 1.07, skewX: 0.08, ...lifted, duration: 0.14 });
     } else if (isMagnet && body) {
-      body.to({ scaleX: 1.05, scaleY: 1.05, shadowBlur: 22, shadowOffsetY: 18, duration: 0.12 });
+      body.to({ scaleX: 1.05, scaleY: 1.05, ...lifted, duration: 0.12 });
     }
     physics.current.lastX = groupRef.current?.x() ?? item.x;
   };
@@ -282,7 +270,7 @@ function ItemNode({ item, asset, register, onSelect, onChange }: ItemNodeProps) 
       {isCharm ? (
         <>
           <Group ref={swingRef}>
-            <Line points={[0, 0, 0, CHARM_DROP]} stroke="#b8924a" strokeWidth={2.5} />
+            <Line points={[0, 0, 0, CHARM_DROP]} stroke={INK} strokeWidth={3} lineCap="round" />
             {img && (
               <KImage
                 ref={bodyRef}
@@ -291,13 +279,13 @@ function ItemNode({ item, asset, register, onSelect, onChange }: ItemNodeProps) 
                 y={CHARM_DROP - 4}
                 width={asset.width}
                 height={asset.height}
-                shadowColor="#3b2a20"
+                shadowColor={INK}
                 {...shadow}
               />
             )}
           </Group>
-          <Circle radius={9} fill="#c95b4f" stroke="#8f3f35" strokeWidth={2} shadowColor="#3b2a20" shadowBlur={4} shadowOffsetY={2} shadowOpacity={0.35} />
-          <Circle x={-3} y={-3} radius={2.5} fill="#fff" opacity={0.7} listening={false} />
+          <Circle radius={10} fill="#ff8fa6" stroke={INK} strokeWidth={3} shadowColor={INK} shadowBlur={0} shadowOffsetX={2} shadowOffsetY={3} shadowOpacity={0.25} />
+          <Circle x={-3} y={-3} radius={2.8} fill="#fff" opacity={0.9} listening={false} />
         </>
       ) : (
         img && (
@@ -308,7 +296,7 @@ function ItemNode({ item, asset, register, onSelect, onChange }: ItemNodeProps) 
             height={asset.height}
             offsetX={asset.width / 2}
             offsetY={asset.height / 2}
-            shadowColor="#3b2a20"
+            shadowColor={INK}
             {...shadow}
           />
         )

@@ -52,6 +52,31 @@ Always record the exact page URL and license of each image you use.
 | r-books | Book stack | sticker | rainy | `public/assets/items/r-books.svg` | Original (generator) | CC0-1.0 |
 | r-cocoa | Cocoa mug | magnet | rainy | `public/assets/items/r-cocoa.svg` | Original (generator) | CC0-1.0 |
 | r-raindrop | Raindrop charm | charm | rainy | `public/assets/items/r-raindrop.svg` | Original (generator) | CC0-1.0 |
+| k-toast | Happy toast | sticker | kitchen | `public/assets/items/k-toast.svg` | Original (generator) | CC0-1.0 |
+| k-egg | Sunny egg | sticker | kitchen | `public/assets/items/k-egg.svg` | Original (generator) | CC0-1.0 |
+| k-cherries | Cherries | sticker | kitchen | `public/assets/items/k-cherries.svg` | Original (generator) | CC0-1.0 |
+| k-milk | Milk carton | sticker | kitchen | `public/assets/items/k-milk.svg` | Original (generator) | CC0-1.0 |
+| k-cupcake | Cupcake | magnet | kitchen | `public/assets/items/k-cupcake.svg` | Original (generator) | CC0-1.0 |
+| k-pear | Little pear | magnet | kitchen | `public/assets/items/k-pear.svg` | Original (generator) | CC0-1.0 |
+| k-cherry-charm | Cherry charm | charm | kitchen | `public/assets/items/k-cherry-charm.svg` | Original (generator) | CC0-1.0 |
+| g-tulip | Tulip | sticker | garden | `public/assets/items/g-tulip.svg` | Original (generator) | CC0-1.0 |
+| g-ladybug | Ladybird | sticker | garden | `public/assets/items/g-ladybug.svg` | Original (generator) | CC0-1.0 |
+| g-frog | Pond frog | sticker | garden | `public/assets/items/g-frog.svg` | Original (generator) | CC0-1.0 |
+| g-sunflower | Sunflower | sticker | garden | `public/assets/items/g-sunflower.svg` | Original (generator) | CC0-1.0 |
+| g-watering | Watering can | magnet | garden | `public/assets/items/g-watering.svg` | Original (generator) | CC0-1.0 |
+| g-carrot | Carrot | magnet | garden | `public/assets/items/g-carrot.svg` | Original (generator) | CC0-1.0 |
+| g-bunny | Bunny charm | charm | garden | `public/assets/items/g-bunny.svg` | Original (generator) | CC0-1.0 |
+| g-clover | Lucky clover | charm | garden | `public/assets/items/g-clover.svg` | Original (generator) | CC0-1.0 |
+| w-hedgehog | Hedgehog | sticker | woodland | `public/assets/items/w-hedgehog.svg` | Original (generator) | CC0-1.0 |
+| w-owl | Little owl | sticker | woodland | `public/assets/items/w-owl.svg` | Original (generator) | CC0-1.0 |
+| w-leaf | Maple leaf | sticker | woodland | `public/assets/items/w-leaf.svg` | Original (generator) | CC0-1.0 |
+| w-house | Tiny cottage | magnet | woodland | `public/assets/items/w-house.svg` | Original (generator) | CC0-1.0 |
+| w-toadstool-charm | Toadstool charm | charm | woodland | `public/assets/items/w-toadstool-charm.svg` | Original (generator) | CC0-1.0 |
+| r-rainbow | Rainbow | sticker | rainy | `public/assets/items/r-rainbow.svg` | Original (generator) | CC0-1.0 |
+| r-boots | Rain boots | sticker | rainy | `public/assets/items/r-boots.svg` | Original (generator) | CC0-1.0 |
+| r-plant | Potted plant | sticker | rainy | `public/assets/items/r-plant.svg` | Original (generator) | CC0-1.0 |
+| r-donut | Sprinkle donut | magnet | rainy | `public/assets/items/r-donut.svg` | Original (generator) | CC0-1.0 |
+| r-heart-lock | Heart padlock | charm | rainy | `public/assets/items/r-heart-lock.svg` | Original (generator) | CC0-1.0 |
 
 ## Surfaces
 
@@ -68,9 +93,6 @@ Always record the exact page URL and license of each image you use.
 
 The app icon `public/icon.svg` is also original, CC0-1.0.
 
-## Backdrop
+## Style
 
-| File | Description | Source | License |
-|---|---|---|---|
-| `public/assets/backdrop-kraft.svg` | Kraft parcel paper with faint rubber stamps (home background) | Original (hand-written SVG) | CC0-1.0 |
-| `public/assets/grain.svg` | Tileable paper grain over each room's colour (`ROOM_COLORS` in `src/assets/manifest.ts`) | Original (hand-written SVG) | CC0-1.0 |
+Everything is drawn in a flat kawaii sticker-book style: chunky ink outlines (`#4a2f2a`), pastel fills, hard offset shadows and little faces. The page and room backgrounds are pure CSS polka dots (no image files). `public/samples/kawaii.html` is the original style sample.

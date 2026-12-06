@@ -1,17 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="170" height="160" viewBox="0 0 170 160"><defs><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-<feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
-<feFlood flood-color="#fffdf8"/><feComposite in2="grown" operator="in" result="border"/>
-<feMerge result="flat"><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
-<feGaussianBlur in="grown" stdDeviation="2.5" result="bump"/>
-<feDiffuseLighting in="bump" surfaceScale="2.5" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
-<feComposite in="flat" in2="diff" operator="arithmetic" k1="0.436" k2="0.720" result="lit"/>
-<feComposite in="lit" in2="grown" operator="in" result="litIn"/>
-<feSpecularLighting in="bump" surfaceScale="2.5" specularConstant="0.55" specularExponent="26" lighting-color="#fffaf0" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
-<feComposite in="sp" in2="grown" operator="in" result="spIn"/>
-<feComposite in="litIn" in2="spIn" operator="arithmetic" k2="1" k3="1" result="glossy"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
-<feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.08 0 0 0 -0.028" result="speck"/>
-<feComposite in="speck" in2="grown" operator="in" result="speckIn"/>
-<feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="gh" width="20" height="20" patternUnits="userSpaceOnUse">
-<rect width="20" height="20" fill="#fffdf8"/><rect width="10" height="20" fill="#f2667a" opacity=".45"/><rect width="20" height="10" fill="#f2667a" opacity=".45"/></pattern></defs>
-<path d="M85 145 C20 100 15 55 45 38 C65 27 80 40 85 52 C90 40 105 27 125 38 C155 55 150 100 85 145Z" fill="url(#gh)" stroke="#f2667a" stroke-width="4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="194" height="184" viewBox="0 0 194 184"><defs><filter id="die" x="-20%" y="-20%" width="140%" height="140%">
+<feMorphology in="SourceAlpha" operator="dilate" radius="7" result="fat"/><feFlood flood-color="#fff"/><feComposite in2="fat" operator="in" result="white"/>
+<feMorphology in="SourceAlpha" operator="dilate" radius="9.5" result="fatter"/><feFlood flood-color="#4a2f2a"/><feComposite in2="fatter" operator="in" result="rim"/>
+<feMerge><feMergeNode in="rim"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(12 12)"><g filter="url(#die)" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="gh" width="20" height="20" patternUnits="userSpaceOnUse">
+<rect width="20" height="20" fill="#ffffff"/><rect width="10" height="20" fill="#ff8fa6" opacity=".45"/><rect width="20" height="10" fill="#ff8fa6" opacity=".45"/></pattern></defs>
+<path d="M85 145 C20 100 15 55 45 38 C65 27 80 40 85 52 C90 40 105 27 125 38 C155 55 150 100 85 145Z" fill="url(#gh)" stroke="#4a2f2a" stroke-width="3.5"/></g></g></svg>
