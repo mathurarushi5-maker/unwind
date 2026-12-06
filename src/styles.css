@@ -14,9 +14,9 @@
   --butter: #f3d27a;
   --wood: #7a5238;
 
-  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --hand: 'Caveat', 'Segoe Print', cursive;
+  --serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hand: 'Kalam', 'Segoe Print', cursive;
 
   --radius: 14px;
   --shadow-sm: 0 1px 2px rgb(74 58 48 / 0.12), 0 2px 6px rgb(74 58 48 / 0.08);
@@ -72,7 +72,7 @@ button {
 
 .handwritten {
   font-family: var(--hand);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* ---------- Buttons ---------- */

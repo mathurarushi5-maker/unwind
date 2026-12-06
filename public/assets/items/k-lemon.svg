@@ -1,5 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><g stroke-linecap="round" stroke-linejoin="round">
-<circle cx="75" cy="75" r="62" fill="#f3d27a" stroke="#e2a84b" stroke-width="5"/>
-<circle cx="75" cy="75" r="52" fill="#fbe7a6"/>
-<path d="M75 75 L120.66919724927786 80.5067615352903 A46 46 0 0 1 111.18752530093369 103.3982924239167Z" fill="#f3d27a"/><path d="M75 75 L103.39996884550472 111.18620966023329 A46 46 0 0 1 80.50887723691436 120.66894208965877Z" fill="#f3d27a"/><path d="M75 75 L69.49535417815224 120.66945231088297 A46 46 0 0 1 46.60338405861895 111.18884086396943Z" fill="#f3d27a"/><path d="M75 75 L38.81510605812892 103.40164520614152 A46 46 0 0 1 29.331313167973697 80.51099292671545Z" fill="#f3d27a"/><path d="M75 75 L29.330292725526398 69.49746990340867 A46 46 0 0 1 38.80984365066231 46.605060602098604Z" fill="#f3d27a"/><path d="M75 75 L46.59667849417648 38.81642185415014 A46 46 0 0 1 69.48689139531102 29.331568523619033Z" fill="#f3d27a"/><path d="M75 75 L80.5004143595255 29.33003785995082 A46 46 0 0 1 103.39326279348131 38.808528242964336Z" fill="#f3d27a"/><path d="M75 75 L111.18226227217247 46.59500225545291 A46 46 0 0 1 120.66817602272334 69.48477572916957Z" fill="#f3d27a"/>
-<circle cx="75" cy="75" r="5" fill="#fbe7a6"/></g><ellipse cx="57" cy="45" rx="21.000000000000004" ry="12" fill="#fff" opacity=".45" transform="rotate(-25 57 45)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><defs><radialGradient id="vf3d27a" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#f7dfa0"/><stop offset=".55" stop-color="#f3d27a"/><stop offset="1" stop-color="#cbad65"/></radialGradient><radialGradient id="vfbe7a6" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#fcedbe"/><stop offset=".55" stop-color="#fbe7a6"/><stop offset="1" stop-color="#d1be88"/></radialGradient><filter id="fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="7" result="bump"/>
+<feDiffuseLighting in="bump" surfaceScale="9" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
+<feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.856" k2="0.450" result="lit"/>
+<feComposite in="lit" in2="SourceAlpha" operator="in" result="litIn"/>
+<feSpecularLighting in="bump" surfaceScale="9" specularConstant="1.1" specularExponent="22" lighting-color="#fffaf0" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spIn"/>
+<feComposite in="litIn" in2="spIn" operator="arithmetic" k2="1" k3="1" result="glossy"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+<feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.06 0 0 0 -0.021" result="speck"/>
+<feComposite in="speck" in2="SourceAlpha" operator="in" result="speckIn"/>
+<feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="75" cy="75" r="62" fill="url(#vf3d27a)" stroke="#e8b75b" stroke-width="2.8"/>
+<circle cx="75" cy="75" r="52" fill="url(#vfbe7a6)"/>
+<path d="M75 75 L120.66919724927786 80.5067615352903 A46 46 0 0 1 111.18752530093369 103.3982924239167Z" fill="url(#vf3d27a)"/><path d="M75 75 L103.39996884550472 111.18620966023329 A46 46 0 0 1 80.50887723691436 120.66894208965877Z" fill="url(#vf3d27a)"/><path d="M75 75 L69.49535417815224 120.66945231088297 A46 46 0 0 1 46.60338405861895 111.18884086396943Z" fill="url(#vf3d27a)"/><path d="M75 75 L38.81510605812892 103.40164520614152 A46 46 0 0 1 29.331313167973697 80.51099292671545Z" fill="url(#vf3d27a)"/><path d="M75 75 L29.330292725526398 69.49746990340867 A46 46 0 0 1 38.80984365066231 46.605060602098604Z" fill="url(#vf3d27a)"/><path d="M75 75 L46.59667849417648 38.81642185415014 A46 46 0 0 1 69.48689139531102 29.331568523619033Z" fill="url(#vf3d27a)"/><path d="M75 75 L80.5004143595255 29.33003785995082 A46 46 0 0 1 103.39326279348131 38.808528242964336Z" fill="url(#vf3d27a)"/><path d="M75 75 L111.18226227217247 46.59500225545291 A46 46 0 0 1 120.66817602272334 69.48477572916957Z" fill="url(#vf3d27a)"/>
+<circle cx="75" cy="75" r="5" fill="url(#vfbe7a6)"/></g>
+<ellipse cx="54" cy="42.00000000000001" rx="18" ry="9" fill="#fff" opacity=".5" transform="rotate(-30 54 42.00000000000001)"/></svg>

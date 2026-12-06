@@ -1,5 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><g stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><defs><radialGradient id="ve2a84b" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#ebc280"/><stop offset=".55" stop-color="#e2a84b"/><stop offset="1" stop-color="#bd8c3f"/></radialGradient><radialGradient id="vc8876a" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#daac95"/><stop offset=".55" stop-color="#c8876a"/><stop offset="1" stop-color="#a97158"/></radialGradient><radialGradient id="vf3d27a" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#f7dfa0"/><stop offset=".55" stop-color="#f3d27a"/><stop offset="1" stop-color="#cbad65"/></radialGradient><filter id="fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="7" result="bump"/>
+<feDiffuseLighting in="bump" surfaceScale="9" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
+<feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.856" k2="0.450" result="lit"/>
+<feComposite in="lit" in2="SourceAlpha" operator="in" result="litIn"/>
+<feSpecularLighting in="bump" surfaceScale="9" specularConstant="1.1" specularExponent="22" lighting-color="#fffaf0" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spIn"/>
+<feComposite in="litIn" in2="spIn" operator="arithmetic" k2="1" k3="1" result="glossy"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+<feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.06 0 0 0 -0.021" result="speck"/>
+<feComposite in="speck" in2="SourceAlpha" operator="in" result="speckIn"/>
+<feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
 <path d="M95 15 L100 55" stroke="#7a5238" stroke-width="6"/>
-<path d="M30 60 Q20 140 75 140 Q130 140 120 60Z" fill="#e2a84b" stroke="#7a5238" stroke-width="3"/>
-<rect x="25" y="45" width="100" height="20" rx="8" fill="#c8876a" stroke="#7a5238" stroke-width="3"/>
-<path d="M45 65 Q50 90 55 75 Q62 100 70 70Z" fill="#f3d27a"/><text x="75" y="115" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#5b3b27">honey</text></g><ellipse cx="57" cy="45" rx="21.000000000000004" ry="12" fill="#fff" opacity=".45" transform="rotate(-25 57 45)"/></svg>
+<path d="M30 60 Q20 140 75 140 Q130 140 120 60Z" fill="url(#ve2a84b)" stroke="#9e703f" stroke-width="1.7"/>
+<rect x="25" y="45" width="100" height="20" rx="8" fill="url(#vc8876a)" stroke="#95654a" stroke-width="1.7"/>
+<path d="M45 65 Q50 90 55 75 Q62 100 70 70Z" fill="url(#vf3d27a)"/><text x="75" y="115" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#5b3b27">honey</text></g>
+<ellipse cx="54" cy="42.00000000000001" rx="18" ry="9" fill="#fff" opacity=".5" transform="rotate(-30 54 42.00000000000001)"/></svg>

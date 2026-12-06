@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import Konva from 'konva';
 import { Circle, Group, Image as KImage, Layer, Line, Rect, Stage, Transformer } from 'react-konva';
-import useImage from 'use-image';
+import { useRaster } from '../lib/useRaster';
 import { assetUrl, itemById, type ItemAsset, type SurfaceAsset } from '../assets/manifest';
 import { play } from '../lib/sound';
 import type { Placed } from '../store';
@@ -32,7 +32,7 @@ export const Board = forwardRef<BoardHandle, BoardProps>(function Board(
   const trRef = useRef<Konva.Transformer>(null);
   const nodes = useRef(new Map<string, Konva.Group>());
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const [surfaceImg] = useImage(assetUrl(surface.file));
+  const surfaceImg = useRaster(assetUrl(surface.file));
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -173,7 +173,7 @@ interface ItemNodeProps {
 }
 
 function ItemNode({ item, asset, register, onSelect, onChange }: ItemNodeProps) {
-  const [img] = useImage(assetUrl(asset.file));
+  const img = useRaster(assetUrl(asset.file), 3);
   const groupRef = useRef<Konva.Group>(null);
   const bodyRef = useRef<Konva.Image>(null);
   const swingRef = useRef<Konva.Group>(null);

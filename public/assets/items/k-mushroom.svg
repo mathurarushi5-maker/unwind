@@ -1,4 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="140" height="150" viewBox="0 0 140 150"><g stroke-linecap="round" stroke-linejoin="round">
-<path d="M55 80 L50 135 Q70 145 90 135 L85 80Z" fill="#f6efe3" stroke="#d8c7ad" stroke-width="3"/>
-<path d="M10 85 C10 30 130 30 130 85 Q70 100 10 85Z" fill="#c95b4f" stroke="#a65f45" stroke-width="3"/>
-<circle cx="45" cy="60" r="9" fill="#fffdf8"/><circle cx="85" cy="50" r="7" fill="#fffdf8"/><circle cx="105" cy="72" r="6" fill="#fffdf8"/><circle cx="68" cy="76" r="5" fill="#fffdf8"/></g><ellipse cx="53.2" cy="45" rx="19.6" ry="12" fill="#fff" opacity=".45" transform="rotate(-25 53.2 45)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="150" viewBox="0 0 140 150"><defs><radialGradient id="vf6efe3" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#f9f3e7"/><stop offset=".55" stop-color="#f6efe3"/><stop offset="1" stop-color="#cdc4b9"/></radialGradient><radialGradient id="vc95b4f" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#da8e83"/><stop offset=".55" stop-color="#c95b4f"/><stop offset="1" stop-color="#a94e42"/></radialGradient><radialGradient id="vfffdf8" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#fffcf5"/><stop offset=".55" stop-color="#fffdf8"/><stop offset="1" stop-color="#d5d0ca"/></radialGradient><filter id="fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="7" result="bump"/>
+<feDiffuseLighting in="bump" surfaceScale="9" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
+<feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.856" k2="0.450" result="lit"/>
+<feComposite in="lit" in2="SourceAlpha" operator="in" result="litIn"/>
+<feSpecularLighting in="bump" surfaceScale="9" specularConstant="1.1" specularExponent="22" lighting-color="#fffaf0" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spIn"/>
+<feComposite in="litIn" in2="spIn" operator="arithmetic" k2="1" k3="1" result="glossy"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+<feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.06 0 0 0 -0.021" result="speck"/>
+<feComposite in="speck" in2="SourceAlpha" operator="in" result="speckIn"/>
+<feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M55 80 L50 135 Q70 145 90 135 L85 80Z" fill="url(#vf6efe3)" stroke="#e3d5c0" stroke-width="1.7"/>
+<path d="M10 85 C10 30 130 30 130 85 Q70 100 10 85Z" fill="url(#vc95b4f)" stroke="#b25e49" stroke-width="1.7"/>
+<circle cx="45" cy="60" r="9" fill="url(#vfffdf8)"/><circle cx="85" cy="50" r="7" fill="url(#vfffdf8)"/><circle cx="105" cy="72" r="6" fill="url(#vfffdf8)"/><circle cx="68" cy="76" r="5" fill="url(#vfffdf8)"/></g>
+<ellipse cx="50.4" cy="42.00000000000001" rx="16.8" ry="9" fill="#fff" opacity=".5" transform="rotate(-30 50.4 42.00000000000001)"/></svg>

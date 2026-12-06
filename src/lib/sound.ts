@@ -23,25 +23,32 @@ const tone = (freq: number, start: number, dur: number, type: OscillatorType, ga
   osc.stop(a.currentTime + start + dur + 0.02);
 };
 
-const noise = (dur: number, gain: number, filterFreq: number) => {
+const noise = (dur: number, gain: number, filterFreq: number, type: BiquadFilterType = 'bandpass', attack = 0.004, q = 1) => {
   const a = audio();
   const buffer = a.createBuffer(1, Math.floor(a.sampleRate * dur), a.sampleRate);
   const data = buffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
   const src = a.createBufferSource();
   src.buffer = buffer;
   const filter = a.createBiquadFilter();
-  filter.type = 'bandpass';
+  filter.type = type;
   filter.frequency.value = filterFreq;
+  filter.Q.value = q;
   const g = a.createGain();
-  g.gain.value = gain;
+  const t = a.currentTime;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   src.connect(filter).connect(g).connect(a.destination);
-  src.start();
+  src.start(t);
+  src.stop(t + dur + 0.02);
 };
 
 const SOUNDS = {
-  peel: () => noise(0.16, 0.5, 3200),
-  stick: () => { noise(0.05, 0.4, 900); tone(180, 0, 0.09, 'sine', 0.15, 90); },
+  // A soft paper rasp lifting off the backing.
+  peel: () => noise(0.2, 0.05, 2600, 'bandpass', 0.04, 0.6),
+  // A muffled thumb press: low, short and quiet.
+  stick: () => { noise(0.08, 0.06, 700, 'lowpass', 0.006, 0.5); tone(150, 0, 0.06, 'sine', 0.02, 120); },
   click: () => { tone(1900, 0, 0.04, 'square', 0.05); tone(950, 0.015, 0.07, 'sine', 0.18); },
   chime: () => { tone(1320, 0, 0.6, 'sine', 0.08); tone(1980, 0.05, 0.5, 'sine', 0.05); },
   pop: () => tone(520, 0, 0.12, 'sine', 0.12, 880),

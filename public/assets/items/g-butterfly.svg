@@ -1,11 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="150" viewBox="0 0 180 150">
-<defs><filter id="diecut" x="-20%" y="-20%" width="140%" height="140%">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="150" viewBox="0 0 180 150"><defs><radialGradient id="vb7a6d0" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#cec1da"/><stop offset=".55" stop-color="#b7a6d0"/><stop offset="1" stop-color="#9b8aaa"/></radialGradient><radialGradient id="vf0c6c0" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#f5d7cf"/><stop offset=".55" stop-color="#f0c6c0"/><stop offset="1" stop-color="#c9a49d"/></radialGradient><radialGradient id="vfffdf8" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#fffcf5"/><stop offset=".55" stop-color="#fffdf8"/><stop offset="1" stop-color="#d5d0ca"/></radialGradient><radialGradient id="v4a3a30" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="#84776d"/><stop offset=".55" stop-color="#4a3a30"/><stop offset="1" stop-color="#44342a"/></radialGradient><filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
 <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
 <feFlood flood-color="#fffdf8"/><feComposite in2="grown" operator="in" result="border"/>
-<feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<g filter="url(#diecut)" stroke-linecap="round" stroke-linejoin="round">
-<path d="M90 75 C60 10 10 20 25 65 C35 90 70 85 90 75Z" fill="#b7a6d0" stroke="#8a6c9e" stroke-width="3"/>
-<path d="M90 75 C120 10 170 20 155 65 C145 90 110 85 90 75Z" fill="#b7a6d0" stroke="#8a6c9e" stroke-width="3"/>
-<path d="M90 80 C65 95 40 125 60 135 C75 140 88 110 90 80Z M90 80 C115 95 140 125 120 135 C105 140 92 110 90 80Z" fill="#f0c6c0" stroke="#8a6c9e" stroke-width="3"/>
-<circle cx="50" cy="50" r="8" fill="#fffdf8"/><circle cx="130" cy="50" r="8" fill="#fffdf8"/>
-<rect x="85" y="50" width="10" height="70" rx="5" fill="#4a3a30"/><path d="M88 52 Q78 30 72 28 M92 52 Q102 30 108 28" stroke="#4a3a30" stroke-width="2.5" fill="none"/></g></svg>
+<feMerge result="flat"><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+<feGaussianBlur in="grown" stdDeviation="2.5" result="bump"/>
+<feDiffuseLighting in="bump" surfaceScale="2.5" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
+<feComposite in="flat" in2="diff" operator="arithmetic" k1="0.436" k2="0.720" result="lit"/>
+<feComposite in="lit" in2="grown" operator="in" result="litIn"/>
+<feSpecularLighting in="bump" surfaceScale="2.5" specularConstant="0.55" specularExponent="26" lighting-color="#fffaf0" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
+<feComposite in="sp" in2="grown" operator="in" result="spIn"/>
+<feComposite in="litIn" in2="spIn" operator="arithmetic" k2="1" k3="1" result="glossy"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+<feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  0.08 0 0 0 -0.028" result="speck"/>
+<feComposite in="speck" in2="grown" operator="in" result="speckIn"/>
+<feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge></filter></defs><g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M90 75 C60 10 10 20 25 65 C35 90 70 85 90 75Z" fill="url(#vb7a6d0)" stroke="#9a80b0" stroke-width="1.7"/>
+<path d="M90 75 C120 10 170 20 155 65 C145 90 110 85 90 75Z" fill="url(#vb7a6d0)" stroke="#9a80b0" stroke-width="1.7"/>
+<path d="M90 80 C65 95 40 125 60 135 C75 140 88 110 90 80Z M90 80 C115 95 140 125 120 135 C105 140 92 110 90 80Z" fill="url(#vf0c6c0)" stroke="#ae8caa" stroke-width="1.7"/>
+<circle cx="50" cy="50" r="8" fill="url(#vfffdf8)"/><circle cx="130" cy="50" r="8" fill="url(#vfffdf8)"/>
+<rect x="85" y="50" width="10" height="70" rx="5" fill="url(#v4a3a30)"/><path d="M88 52 Q78 30 72 28 M92 52 Q102 30 108 28" stroke="#4a3a30" stroke-width="2.5" fill="none"/></g></svg>

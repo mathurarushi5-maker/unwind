@@ -5,6 +5,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import buildSurfaces from './surfaces.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p) => join(root, 'public', 'assets', p);
@@ -16,23 +17,82 @@ const C = {
   sky: '#a9c4cf', lavender: '#b7a6d0', plum: '#8a6c9e', white: '#fffdf8', red: '#c95b4f',
 };
 
-// Die-cut white border so every sticker reads as a real sticker.
-const stickerSvg = (w, h, inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-<defs><filter id="diecut" x="-20%" y="-20%" width="140%" height="140%">
+// ---------- Depth toolkit ----------
+// Every flat fill becomes a soft radial gradient (light from the top-left), outlines are
+// softened, and each item type gets a lighting filter so the art reads as physical objects.
+const toRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const toHex = (rgb) => '#' + rgb.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const x = toRgb(a), y = toRgb(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+const lighten = (c, t) => mix(c, '#fffaf0', t);
+const darken = (c, t) => mix(c, '#2b1a10', t);
+
+const volumize = (inner) => {
+  const used = new Set();
+  const stash = [];
+  let body = inner.replace(/<(defs|pattern)[\s\S]*?<\/\1>/g, (m) => `@@${stash.push(m) - 1}@@`);
+  body = body.replace(/<(path|rect|circle|ellipse|polygon)\b([^>]*?)(\/?)>/g, (m, tag, attrs, sc) => {
+    const fm = attrs.match(/ fill="(#[0-9a-fA-F]{6})"/);
+    if (!fm) return m;
+    used.add(fm[1].toLowerCase());
+    let a = attrs.replace(fm[0], ` fill="url(#v${fm[1].slice(1).toLowerCase()})"`);
+    a = a.replace(/ stroke="(#[0-9a-fA-F]{6})"/, (_, c) => ` stroke="${mix(c, fm[1], 0.35)}"`);
+    a = a.replace(/ stroke-width="([\d.]+)"/, (_, w) => ` stroke-width="${(+w * 0.55).toFixed(1)}"`);
+    return `<${tag}${a}${sc}>`;
+  });
+  body = body.replace(/@@(\d+)@@/g, (_, i) => stash[+i]);
+  const grads = [...used].map((c) => `<radialGradient id="v${c.slice(1)}" cx=".4" cy=".34" r=".8" fx=".3" fy=".22">
+<stop offset="0" stop-color="${lighten(c, 0.32)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${darken(c, 0.2)}"/></radialGradient>`).join('');
+  return { body, grads };
+};
+
+// Lighting chain: diffuse shading + specular sheen from a blurred bump map, then fine grain.
+const depth = (src, alpha, { blur, scale, spec, exp, shade = 0.4, grain = 0.1, freq = 0.9 }) => {
+  const elev = 40, d0 = Math.sin((elev * Math.PI) / 180);
+  return `<feGaussianBlur in="${alpha}" stdDeviation="${blur}" result="bump"/>
+<feDiffuseLighting in="bump" surfaceScale="${scale}" diffuseConstant="1" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="${elev}"/></feDiffuseLighting>
+<feComposite in="${src}" in2="diff" operator="arithmetic" k1="${(shade / d0).toFixed(3)}" k2="${(1 - shade).toFixed(3)}" result="lit"/>
+<feComposite in="lit" in2="${alpha}" operator="in" result="litIn"/>
+<feSpecularLighting in="bump" surfaceScale="${scale}" specularConstant="${spec}" specularExponent="${exp}" lighting-color="#fffaf0" result="sp"><feDistantLight azimuth="225" elevation="${elev}"/></feSpecularLighting>
+<feComposite in="sp" in2="${alpha}" operator="in" result="spIn"/>
+<feComposite in="litIn" in2="spIn" operator="arithmetic" k2="1" k3="1" result="glossy"/>
+<feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="2" seed="7" result="noise"/>
+<feColorMatrix in="noise" type="matrix" values="0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .1  ${grain} 0 0 0 -${(grain * 0.35).toFixed(3)}" result="speck"/>
+<feComposite in="speck" in2="${alpha}" operator="in" result="speckIn"/>
+<feMerge><feMergeNode in="glossy"/><feMergeNode in="speckIn"/></feMerge>`;
+};
+
+const wrap = (w, h, defs, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${defs}</defs>${body}</svg>`;
+
+// Stickers: die-cut vinyl with a white border, a soft edge bevel and a faint gloss.
+const stickerSvg = (w, h, inner) => {
+  const { body, grads } = volumize(inner);
+  return wrap(w, h, `${grads}<filter id="fx" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
 <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grown"/>
 <feFlood flood-color="${C.white}"/><feComposite in2="grown" operator="in" result="border"/>
-<feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<g filter="url(#diecut)" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+<feMerge result="flat"><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+${depth('flat', 'grown', { blur: 2.5, scale: 2.5, spec: 0.55, exp: 26, shade: 0.28, grain: 0.08 })}</filter>`,
+  `<g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">${body}</g>`);
+};
 
-// Magnets get a glossy dome highlight.
-const magnetSvg = (w, h, inner) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g stroke-linecap="round" stroke-linejoin="round">${inner}</g><ellipse cx="${w * 0.38}" cy="${h * 0.3}" rx="${w * 0.14}" ry="${h * 0.08}" fill="#fff" opacity=".45" transform="rotate(-25 ${w * 0.38} ${h * 0.3})"/></svg>`;
+// Magnets: chunky resin/ceramic domes with a bright specular highlight.
+const magnetSvg = (w, h, inner) => {
+  const { body, grads } = volumize(inner);
+  return wrap(w, h, `${grads}<filter id="fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+${depth('SourceGraphic', 'SourceAlpha', { blur: 7, scale: 9, spec: 1.1, exp: 22, shade: 0.55, grain: 0.06 })}</filter>`,
+  `<g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">${body}</g>
+<ellipse cx="${w * 0.36}" cy="${h * 0.28}" rx="${w * 0.12}" ry="${h * 0.06}" fill="#fff" opacity=".5" transform="rotate(-30 ${w * 0.36} ${h * 0.28})"/>`);
+};
 
-// Charms hang from a jump ring at the top centre (anchor = top centre of the image).
-const charmSvg = (inner, w = 120, h = 170) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-<circle cx="${w / 2}" cy="9" r="7" fill="none" stroke="#c9a45c" stroke-width="3.5"/>
-<line x1="${w / 2}" y1="16" x2="${w / 2}" y2="30" stroke="#c9a45c" stroke-width="3"/>
-<g stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+// Charms: enamel on gold, hung from a jump ring at the top centre (anchor = top centre).
+const GOLD = (w, h) => `<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${w}" y2="${h}"><stop offset="0" stop-color="#f3dc9b"/><stop offset=".45" stop-color="#c9a45c"/><stop offset=".7" stop-color="#8f6d2e"/><stop offset="1" stop-color="#d9bb72"/></linearGradient>`;
+const charmSvg = (inner, w = 120, h = 170) => {
+  const { body, grads } = volumize(inner.replaceAll('#c9a45c', 'url(#gold)'));
+  return wrap(w, h, `${grads}${GOLD(w, h)}<filter id="fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+${depth('SourceGraphic', 'SourceAlpha', { blur: 3.5, scale: 6, spec: 1.3, exp: 30, shade: 0.5, grain: 0.04 })}</filter>`,
+  `<g filter="url(#fx)" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="${w / 2}" cy="9" r="7" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+<line x1="${w / 2}" y1="16" x2="${w / 2}" y2="30" stroke="#b8924a" stroke-width="3"/>${body}</g>`);
+};
 
 const ITEMS = [];
 const add = (id, name, type, pack, svg) => ITEMS.push({ id, name, type, pack, svg });
@@ -153,8 +213,16 @@ add('w-stamp', 'Postage stamp', 'sticker', 'woodland', stickerSvg(150, 180, `
 <path d="${stampEdge}" fill="${C.paper}" stroke="#d8c7ad" stroke-width="2"/>
 <rect x="30" y="30" width="90" height="105" fill="${C.sage}"/><path d="M30 135 L60 80 L80 105 L95 85 L120 135Z" fill="${C.moss}"/><circle cx="95" cy="55" r="10" fill="${C.butter}"/>
 <text x="75" y="154" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="${C.ink}">2¢ meadow post</text>`));
-add('w-washi', 'Washi tape', 'sticker', 'woodland', `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60"><defs><pattern id="wt" width="24" height="60" patternUnits="userSpaceOnUse"><rect width="24" height="60" fill="${C.sage}"/><circle cx="12" cy="15" r="4" fill="${C.white}"/><circle cx="0" cy="40" r="4" fill="${C.white}"/><circle cx="24" cy="40" r="4" fill="${C.white}"/></pattern></defs>
-<path d="M4 6 L236 6 L231 14 L236 22 L231 30 L236 38 L231 46 L236 54 L4 54 L9 46 L4 38 L9 30 L4 22 L9 14Z" fill="url(#wt)" opacity=".85"/></svg>`);
+add('w-washi', 'Washi tape', 'sticker', 'woodland', wrap(240, 60, `<pattern id="wt" width="24" height="60" patternUnits="userSpaceOnUse"><rect width="24" height="60" fill="${C.sage}"/><circle cx="12" cy="15" r="4" fill="${C.white}"/><circle cx="0" cy="40" r="4" fill="${C.white}"/><circle cx="24" cy="40" r="4" fill="${C.white}"/></pattern>
+<linearGradient id="wsheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#3b2a20" stop-opacity=".06"/><stop offset="1" stop-color="#3b2a20" stop-opacity=".14"/></linearGradient>
+<filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".04 .6" numOctaves="3" seed="3" result="fib"/>
+<feColorMatrix in="fib" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .97  .45 0 0 0 -.12" result="fibA"/>
+<feComposite in="fibA" in2="SourceAlpha" operator="in" result="fibIn"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fibIn"/></feMerge></filter>`,
+`<g filter="url(#paper)" opacity=".86"><path id="tape" d="M4 6 L236 6 L231 14 L236 22 L231 30 L236 38 L231 46 L236 54 L4 54 L9 46 L4 38 L9 30 L4 22 L9 14Z" fill="url(#wt)"/>
+<path d="M4 6 L236 6 L231 14 L236 22 L231 30 L236 38 L231 46 L236 54 L4 54 L9 46 L4 38 L9 30 L4 22 L9 14Z" fill="url(#wsheen)"/>
+<path d="M70 8 Q75 30 68 52 M168 8 Q160 28 166 52" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/></g>`));
 add('w-envelope', 'Love letter', 'magnet', 'woodland', magnetSvg(170, 130, `
 <rect x="10" y="15" width="150" height="100" rx="6" fill="${C.linen}" stroke="#c8b393" stroke-width="3"/>
 <path d="M10 20 L85 75 L160 20" fill="none" stroke="#c8b393" stroke-width="3"/><circle cx="85" cy="75" r="15" fill="${C.red}"/>
@@ -195,54 +263,7 @@ add('r-raindrop', 'Raindrop charm', 'charm', 'rainy', charmSvg(`
 <path d="M60 34 C40 75 30 95 30 110 A30 30 0 0 0 90 110 C90 95 80 75 60 34Z" fill="${C.sky}" stroke="#7f9ea9" stroke-width="3"/><path d="M45 105 Q45 92 52 85" stroke="#fff" stroke-width="5" opacity=".7" fill="none"/>`));
 
 // ---------- Surfaces ----------
-const SURFACES = [];
-const surf = (id, name, width, height, svg) => SURFACES.push({ id, name, width, height, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${svg}</svg>` });
-
-const grain = (w, h, color, n = 28, seed = 3) => {
-  let s = seed;
-  const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  return Array.from({ length: n }, () => {
-    const y = r() * h;
-    return `<path d="M0 ${y.toFixed(1)} C${w * 0.3} ${(y + (r() - 0.5) * 30).toFixed(1)} ${w * 0.6} ${(y + (r() - 0.5) * 30).toFixed(1)} ${w} ${(y + (r() - 0.5) * 20).toFixed(1)}" stroke="${color}" stroke-width="${(1 + r() * 2.5).toFixed(1)}" fill="none" opacity="${(0.25 + r() * 0.35).toFixed(2)}"/>`;
-  }).join('');
-};
-
-surf('fridge', 'Retro fridge', 700, 1000, `
-<defs><linearGradient id="fr" x1="0" x2="1"><stop offset="0" stop-color="#efe4cf"/><stop offset=".55" stop-color="#f8f1e2"/><stop offset="1" stop-color="#e5d6bc"/></linearGradient></defs>
-<rect x="40" y="20" width="620" height="960" rx="80" fill="url(#fr)" stroke="#d3c09f" stroke-width="6"/>
-<path d="M45 330 L655 330" stroke="#d3c09f" stroke-width="5"/>
-<rect x="590" y="120" width="26" height="160" rx="13" fill="#c9cfd2" stroke="#9aa3a8" stroke-width="3"/><rect x="590" y="400" width="26" height="240" rx="13" fill="#c9cfd2" stroke="#9aa3a8" stroke-width="3"/>
-<text x="350" y="935" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#c2a57d">Cottage</text>`);
-surf('notebook', 'Pressed-flower journal', 1000, 700, `
-<rect x="20" y="20" width="960" height="660" rx="26" fill="#b98d62" stroke="#8a6343" stroke-width="5"/>
-<rect x="50" y="40" width="440" height="620" rx="8" fill="${C.paper}"/><rect x="510" y="40" width="440" height="620" rx="8" fill="${C.paper}"/>
-${Array.from({ length: 18 }, (_, i) => `<path d="M80 ${100 + i * 30} L465 ${100 + i * 30} M535 ${100 + i * 30} L920 ${100 + i * 30}" stroke="#d9cfe0" stroke-width="1.5"/>`).join('')}
-<path d="M500 40 L500 660" stroke="#e6dccb" stroke-width="14"/><path d="M500 50 L500 650" stroke="#c8b393" stroke-width="2" stroke-dasharray="10 8"/>
-<path d="M760 20 L760 700 L775 680 L790 700 L790 20Z" fill="${C.rose}"/>`);
-surf('desk', 'Rainy afternoon desk', 1000, 700, `
-<rect width="1000" height="700" fill="#b07c52"/>${grain(1000, 700, '#7a5238', 40, 7)}
-<rect x="250" y="140" width="500" height="340" rx="22" fill="#a9b8a0" stroke="#7c8d73" stroke-width="5"/><circle cx="500" cy="310" r="18" fill="#c5d0bd"/>
-<rect x="800" y="380" width="140" height="260" rx="26" fill="${C.blush}" stroke="${C.rose}" stroke-width="5"/><rect x="820" y="398" width="44" height="44" rx="12" fill="#3c3430"/>
-<rect x="60" y="430" width="150" height="210" rx="6" fill="${C.paper}" stroke="#d8c7ad" stroke-width="4" transform="rotate(-6 135 535)"/>`);
-surf('wall', 'Bedroom wall', 1000, 700, `<defs><pattern id="wp" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#f3e6dc"/>
-<g opacity=".55">${flower(22, 22, 7, C.rose, C.butter, 5)}${flower(67, 67, 6, C.lavender, C.butter, 5)}<path d="M30 30 Q45 40 40 55 M60 60 Q50 45 55 35" stroke="${C.sage}" stroke-width="2.5" fill="none"/></g></pattern></defs>
-<rect width="1000" height="480" fill="url(#wp)"/><rect y="470" width="1000" height="22" fill="${C.cream}" stroke="#d8c7ad" stroke-width="3"/>
-<rect y="492" width="1000" height="208" fill="${C.sage}"/>${Array.from({ length: 5 }, (_, i) => `<rect x="${30 + i * 196}" y="520" width="160" height="150" rx="4" fill="none" stroke="${C.moss}" stroke-width="4"/>`).join('')}`);
-surf('almirah', 'Wooden almirah', 700, 1000, `
-<rect x="40" y="20" width="620" height="960" rx="14" fill="#8f5e3c" stroke="#5b3b27" stroke-width="6"/>${grain(700, 1000, '#5b3b27', 30, 11)}
-<path d="M30 20 L670 20 L650 70 L50 70Z" fill="#7a4e31" stroke="#5b3b27" stroke-width="5"/>
-<rect x="80" y="100" width="255" height="830" rx="8" fill="none" stroke="#5b3b27" stroke-width="6"/><rect x="365" y="100" width="255" height="830" rx="8" fill="none" stroke="#5b3b27" stroke-width="6"/>
-<rect x="110" y="140" width="195" height="330" rx="90" fill="none" stroke="#6e4730" stroke-width="4"/><rect x="395" y="140" width="195" height="330" rx="90" fill="none" stroke="#6e4730" stroke-width="4"/>
-<circle cx="320" cy="520" r="14" fill="#d8b26a" stroke="#a9853f" stroke-width="3"/><circle cx="380" cy="520" r="14" fill="#d8b26a" stroke="#a9853f" stroke-width="3"/>`);
-surf('laptop', 'Laptop lid', 1000, 700, `<rect width="1000" height="700" fill="${C.linen}"/>
-<rect x="80" y="60" width="840" height="580" rx="40" fill="#b9c4cb" stroke="#8f9aa1" stroke-width="6"/><rect x="100" y="80" width="800" height="540" rx="30" fill="none" stroke="#cdd6db" stroke-width="3"/>
-<circle cx="500" cy="350" r="26" fill="#cdd6db"/>`);
-surf('phone', 'Phone case', 500, 1000, `
-<rect x="40" y="20" width="420" height="960" rx="70" fill="${C.sage}" stroke="${C.moss}" stroke-width="6"/>
-<rect x="70" y="50" width="160" height="160" rx="40" fill="#8ba07a" stroke="${C.moss}" stroke-width="4"/><circle cx="120" cy="100" r="28" fill="#3c3430" stroke="#6f6660" stroke-width="5"/><circle cx="185" cy="160" r="22" fill="#3c3430" stroke="#6f6660" stroke-width="5"/><circle cx="185" cy="90" r="8" fill="${C.butter}"/>`);
-surf('tote', 'Canvas tote bag', 700, 900, `
-<path d="M190 260 Q190 40 350 40 Q510 40 510 260" stroke="#d8c39f" stroke-width="40" fill="none"/>
-<path d="M60 240 L640 240 L620 880 L80 880Z" fill="#efe2c8" stroke="#cdb58d" stroke-width="6"/><path d="M60 280 L640 280" stroke="#cdb58d" stroke-width="3" stroke-dasharray="12 8"/>`);
+const SURFACES = buildSurfaces({ wrap, depth, flower, C });
 
 // ---------- Write files ----------
 const manifest = { items: [], surfaces: [] };
