@@ -916,7 +916,7 @@ button {
 }
 .celebrate {
   background:
-    radial-gradient(var(--pink) 14%, transparent 15%) 0 0 / 34px 34px,
+    radial-gradient(color-mix(in srgb, var(--pink) 35%, var(--paper)) 14%, transparent 15%) 0 0 / 34px 34px,
     var(--paper);
 }
 .celebrate h2 {

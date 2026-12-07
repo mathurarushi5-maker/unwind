@@ -164,13 +164,13 @@ export function Decorate({ target, onExit, onOpenLevel }: Props) {
               <Icon name="undo" /> <span>Undo</span>
             </button>
             <button className="tool" onClick={() => reorder(1)} disabled={!selectedId}>
-              <Icon name="up" /> <span>Forward</span>
+              <Icon name="up" /> <span>To front</span>
             </button>
             <button className="tool" onClick={() => reorder(-1)} disabled={!selectedId}>
-              <Icon name="down" /> <span>Back</span>
+              <Icon name="down" /> <span>To back</span>
             </button>
             <button className="tool" onClick={removeSelected} disabled={!selectedId}>
-              <Icon name="trash" /> <span>Peel off</span>
+              <Icon name="trash" /> <span>Remove</span>
             </button>
             <span className="toolbar-spacer" />
             <button className="tool tool--accent" onClick={exportPicture} disabled={count === 0}>
@@ -241,15 +241,13 @@ export function Decorate({ target, onExit, onOpenLevel }: Props) {
                   <p>
                     {goalMet
                       ? alreadyDone
-                        ? 'Finished. Keep adding as long as you like.'
+                        ? 'Finished. Keep adding, then tap when you’re happy.'
                         : 'Looking cozy. Finish whenever it feels right.'
                       : `${count} of ${level.goal} keepsakes placed. No rush.`}
                   </p>
-                  {!alreadyDone && (
-                    <button className="btn btn--primary" disabled={!goalMet} onClick={finish}>
-                      I’m happy with it
-                    </button>
-                  )}
+                  <button className="btn btn--primary" disabled={!goalMet} onClick={finish}>
+                    I’m happy with it
+                  </button>
                 </footer>
               )}
             </>

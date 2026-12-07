@@ -13,7 +13,7 @@ export const LEVELS: Level[] = [
     title: "Grandma's kitchen",
     surfaceId: 'fridge',
     prompt: "The kettle's on. Pin a few happy things to Grandma's fridge.",
-    goal: 5,
+    goal: 3,
     rewardPack: 'garden',
   },
   {
@@ -21,7 +21,7 @@ export const LEVELS: Level[] = [
     title: 'Pressed-flower journal',
     surfaceId: 'notebook',
     prompt: "Fill a spread with everything you found on today's walk.",
-    goal: 6,
+    goal: 3,
     rewardPack: 'woodland',
   },
   {
@@ -29,7 +29,7 @@ export const LEVELS: Level[] = [
     title: 'Rainy afternoon desk',
     surfaceId: 'desk',
     prompt: 'Rain on the window. Make your laptop, phone and desk feel like a hug.',
-    goal: 7,
+    goal: 3,
     rewardPack: 'rainy',
   },
 ];

@@ -113,12 +113,12 @@ add('k-mushroom', 'Toadstool', 'magnet', 'kitchen', magnetSvg(140, 150, `
 <path d="M55 80 L50 135 Q70 145 90 135 L85 80Z" fill="${C.cream}" stroke="#d8c7ad" stroke-width="3"/>
 <path d="M10 85 C10 30 130 30 130 85 Q70 100 10 85Z" fill="${C.red}" stroke="${C.brick}" stroke-width="3"/>
 <circle cx="45" cy="60" r="9" fill="${C.white}"/><circle cx="85" cy="50" r="7" fill="${C.white}"/><circle cx="105" cy="72" r="6" fill="${C.white}"/><circle cx="68" cy="76" r="5" fill="${C.white}"/>`, face(70, 108, 0.85)));
-add('k-daisy', 'Daisy', 'sticker', 'kitchen', stickerSvg(170, 170, `${flower(85, 85, 26, C.white, C.butter, 9)}<circle cx="85" cy="85" r="16" fill="${C.honey}"/>`, face(85, 86, 0.75)));
+add('k-daisy', 'Daisy', 'sticker', 'kitchen', stickerSvg(170, 170, `${flower(85, 85, 40, C.white, C.butter, 10, C.honey)}`, face(85, 87, 0.9)));
 add('k-heart', 'Gingham heart', 'sticker', 'kitchen', stickerSvg(170, 160, `<defs>${gingham('gh', C.rose)}</defs>
 <path d="M85 145 C20 100 15 55 45 38 C65 27 80 40 85 52 C90 40 105 27 125 38 C155 55 150 100 85 145Z" fill="url(#gh)" stroke="${C.rose}" stroke-width="4"/>`));
 add('k-banner', 'Home sweet home', 'sticker', 'kitchen', stickerSvg(260, 110, `
-<path d="M15 25 L245 25 L230 55 L245 85 L15 85 L30 55Z" fill="${C.blush}" stroke="${C.rose}" stroke-width="4"/>
-<text x="130" y="64" text-anchor="middle" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="700" font-size="21" fill="${C.ink}">home sweet home</text>`));
+<path d="M8 14 L252 14 L234 55 L252 96 L8 96 L26 55Z" fill="${C.blush}" stroke="${C.rose}" stroke-width="4"/>
+<text x="130" y="65" text-anchor="middle" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="700" font-size="23" textLength="196" lengthAdjust="spacingAndGlyphs" fill="${C.ink}">home sweet home</text>`));
 add('k-jam', 'Jam jar', 'sticker', 'kitchen', stickerSvg(140, 170, `<defs>${gingham('gj', C.red)}</defs>
 <rect x="30" y="55" width="80" height="100" rx="16" fill="${C.red}" stroke="${C.brick}" stroke-width="3"/>
 <rect x="38" y="90" width="64" height="38" rx="6" fill="${C.paper}"/><text x="70" y="115" text-anchor="middle" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="700" font-size="15" fill="${C.ink}">jam</text>
@@ -134,9 +134,10 @@ add('k-teacup', 'Teacup charm', 'charm', 'kitchen', charmSvg(`
 add('g-fern', 'Pressed fern', 'sticker', 'garden', stickerSvg(120, 220, `
 <path d="M60 210 Q58 110 62 15" fill="none" stroke="${C.fern}" stroke-width="4"/>
 ${Array.from({ length: 11 }, (_, i) => { const y = 190 - i * 16; const l = 40 - i * 2.8; return `<path d="M61 ${y} q-${l} -6 -${l} -20 q${l * 0.6} 4 ${l} 18Z M61 ${y} q${l} -6 ${l} -20 q-${l * 0.6} 4 -${l} 18Z" fill="${C.sage}" stroke="${C.moss}" stroke-width="1.5"/>`; }).join('')}`));
-add('g-lavender', 'Lavender sprig', 'sticker', 'garden', stickerSvg(110, 220, `
-<path d="M55 210 L55 60" stroke="${C.moss}" stroke-width="4"/><path d="M55 150 Q30 135 28 115 Q48 125 55 150Z" fill="${C.sage}"/>
-${Array.from({ length: 9 }, (_, i) => `<ellipse cx="${55 + (i % 2 ? 8 : -8)}" cy="${30 + i * 13}" rx="8" ry="11" fill="${i % 3 ? C.lavender : C.plum}"/>`).join('')}`));
+add('g-lavender', 'Lavender sprig', 'sticker', 'garden', stickerSvg(120, 220, `
+<path d="M60 212 L60 60" stroke="${C.moss}" stroke-width="7"/>
+<path d="M60 170 Q26 160 22 132 Q50 140 60 170Z M60 150 Q94 140 98 112 Q70 120 60 150Z" fill="${C.sage}" stroke="${C.moss}" stroke-width="3"/>
+${Array.from({ length: 9 }, (_, i) => `<ellipse cx="${60 + (i % 2 ? 11 : -11)}" cy="${26 + i * 12}" rx="12" ry="14" fill="${i % 3 ? C.lavender : C.plum}" stroke="${C.plum}" stroke-width="3"/>`).join('')}`));
 add('g-bee', 'Bumblebee', 'sticker', 'garden', stickerSvg(160, 140, `
 <ellipse cx="62" cy="45" rx="26" ry="20" fill="${C.white}" stroke="${C.sky}" stroke-width="3"/><ellipse cx="98" cy="45" rx="26" ry="20" fill="${C.white}" stroke="${C.sky}" stroke-width="3"/>
 <ellipse cx="80" cy="85" rx="50" ry="35" fill="${C.butter}" stroke="${C.ink}" stroke-width="3"/>
@@ -148,12 +149,12 @@ add('g-butterfly', 'Butterfly', 'sticker', 'garden', stickerSvg(180, 150, `
 <path d="M90 80 C65 95 40 125 60 135 C75 140 88 110 90 80Z M90 80 C115 95 140 125 120 135 C105 140 92 110 90 80Z" fill="${C.blush}" stroke="${C.plum}" stroke-width="3"/>
 <circle cx="50" cy="50" r="8" fill="${C.white}"/><circle cx="130" cy="50" r="8" fill="${C.white}"/>
 <rect x="85" y="50" width="10" height="70" rx="5" fill="${C.ink}"/><path d="M88 52 Q78 30 72 28 M92 52 Q102 30 108 28" stroke="${C.ink}" stroke-width="2.5" fill="none"/>`));
-add('g-snail', 'Garden snail', 'sticker', 'garden', stickerSvg(190, 140, `
-<path d="M20 115 Q90 125 170 112 Q178 90 160 85Z" fill="${C.blush}" stroke="${C.terracotta}" stroke-width="3"/>
-<path d="M160 85 L150 50 M162 85 L168 48" stroke="${C.terracotta}" stroke-width="3"/>
-<circle cx="150" cy="48" r="4" fill="${C.ink}"/><circle cx="168" cy="46" r="4" fill="${C.ink}"/>
-<circle cx="85" cy="72" r="45" fill="${C.honey}" stroke="${C.brown}" stroke-width="4"/>
-<path d="M85 72 m0 -6 a6 6 0 1 1 -6 6 a14 14 0 1 1 14 14 a24 24 0 1 1 -24 -24 a34 34 0 1 1 34 34" fill="none" stroke="${C.brown}" stroke-width="4"/>`));
+add('g-snail', 'Garden snail', 'sticker', 'garden', stickerSvg(200, 150, `
+<path d="M166 62 L156 26 M178 62 L186 26" stroke="${C.terracotta}" stroke-width="5"/>
+<circle cx="156" cy="24" r="6" fill="${C.blush}" stroke="${C.terracotta}" stroke-width="3"/><circle cx="186" cy="24" r="6" fill="${C.blush}" stroke="${C.terracotta}" stroke-width="3"/>
+<path d="M14 128 Q14 112 40 112 L140 112 Q142 60 172 58 Q196 60 194 96 L192 124 Q190 138 172 138 L24 138 Q14 138 14 128Z" fill="${C.blush}" stroke="${C.terracotta}" stroke-width="3"/>
+<circle cx="80" cy="70" r="50" fill="${C.honey}" stroke="${C.brown}" stroke-width="4"/>
+<path d="M80 70 m0 -7 a7 7 0 1 1 -7 7 a16 16 0 1 1 16 16 a27 27 0 1 1 -27 -27 a38 38 0 1 1 38 38" fill="none" stroke="${C.brown}" stroke-width="4"/>`, face(171, 94, 0.62)));
 add('g-rose', 'Pressed rose', 'sticker', 'garden', stickerSvg(150, 200, `
 <path d="M75 190 Q70 130 75 90" stroke="${C.moss}" stroke-width="5" fill="none"/>
 <path d="M73 140 Q40 130 35 105 Q60 110 73 140Z M77 125 Q110 120 118 95 Q92 98 77 125Z" fill="${C.sage}" stroke="${C.moss}" stroke-width="2"/>
@@ -179,11 +180,17 @@ const stampEdge = (() => {
   for (let y = 165; y > 15; y -= 12) d += ` L21 ${y - 6} L15 ${y - 12}`;
   return d + 'Z';
 })();
-add('w-fox', 'Sleepy fox', 'sticker', 'woodland', stickerSvg(200, 150, `
-<path d="M150 110 Q195 95 180 60 Q170 90 140 95Z" fill="${C.terracotta}" stroke="${C.brick}" stroke-width="3"/>
-<ellipse cx="105" cy="105" rx="65" ry="35" fill="${C.terracotta}" stroke="${C.brick}" stroke-width="3"/>
-<path d="M30 100 L45 55 L60 80 L80 60 L82 100 Q55 125 30 100Z" fill="${C.terracotta}" stroke="${C.brick}" stroke-width="3"/>
-<path d="M32 102 Q55 118 80 102 Q60 112 32 102Z" fill="${C.white}"/><path d="M45 88 q5 4 10 0 M65 88 q5 4 10 0" stroke="${C.ink}" stroke-width="2.5" fill="none"/><circle cx="56" cy="100" r="3" fill="${C.ink}"/>`));
+add('w-fox', 'Sleepy fox', 'sticker', 'woodland', stickerSvg(210, 160, `
+<path d="M160 128 Q212 112 192 64 Q182 104 140 110Z" fill="${C.terracotta}" stroke="${C.brick}" stroke-width="3"/>
+<path d="M192 64 Q204 82 197 98 Q184 88 192 64Z" fill="${C.white}"/>
+<ellipse cx="116" cy="118" rx="66" ry="34" fill="${C.terracotta}" stroke="${C.brick}" stroke-width="3"/>
+<path d="M30 78 L34 28 L68 58Z M76 56 L104 30 L104 80Z" fill="${C.terracotta}" stroke="${C.brick}" stroke-width="3"/>
+<path d="M38 64 L40 42 L56 58Z M84 56 L98 44 L98 68Z" fill="${C.blush}"/>
+<circle cx="66" cy="92" r="40" fill="${C.terracotta}" stroke="${C.brick}" stroke-width="3"/>
+<ellipse cx="66" cy="110" rx="26" ry="17" fill="${C.white}"/>
+<path d="M44 90 q7 6 14 0 M74 90 q7 6 14 0" stroke="${C.ink}" stroke-width="3.5" fill="none"/>
+<ellipse cx="66" cy="104" rx="5" ry="4" fill="${C.ink}"/>
+<ellipse cx="38" cy="104" rx="6" ry="3.5" fill="${C.rose}" opacity=".8"/><ellipse cx="94" cy="104" rx="6" ry="3.5" fill="${C.rose}" opacity=".8"/>`));
 add('w-moon', 'Crescent moon', 'sticker', 'woodland', stickerSvg(150, 160, `
 <path d="M100 20 A65 65 0 1 0 120 130 A50 50 0 1 1 100 20Z" fill="${C.butter}" stroke="${C.honey}" stroke-width="3"/>
 <path d="M118 40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4Z" fill="${C.butter}" stroke="${C.honey}" stroke-width="2"/>`, face(46, 84, 0.8)));
@@ -195,16 +202,8 @@ add('w-stamp', 'Postage stamp', 'sticker', 'woodland', stickerSvg(150, 180, `
 <path d="${stampEdge}" fill="${C.paper}" stroke="#d8c7ad" stroke-width="2"/>
 <rect x="30" y="30" width="90" height="105" fill="${C.sage}"/><path d="M30 135 L60 80 L80 105 L95 85 L120 135Z" fill="${C.moss}"/><circle cx="95" cy="55" r="10" fill="${C.butter}"/>
 <text x="75" y="154" text-anchor="middle" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="700" font-size="13" fill="${C.ink}">2¢ meadow post</text>`));
-add('w-washi', 'Washi tape', 'sticker', 'woodland', wrap(240, 60, `<pattern id="wt" width="24" height="60" patternUnits="userSpaceOnUse"><rect width="24" height="60" fill="${C.sage}"/><circle cx="12" cy="15" r="4" fill="${C.white}"/><circle cx="0" cy="40" r="4" fill="${C.white}"/><circle cx="24" cy="40" r="4" fill="${C.white}"/></pattern>
-<linearGradient id="wsheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#3b2a20" stop-opacity=".06"/><stop offset="1" stop-color="#3b2a20" stop-opacity=".14"/></linearGradient>
-<filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-<feTurbulence type="fractalNoise" baseFrequency=".04 .6" numOctaves="3" seed="3" result="fib"/>
-<feColorMatrix in="fib" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .97  .45 0 0 0 -.12" result="fibA"/>
-<feComposite in="fibA" in2="SourceAlpha" operator="in" result="fibIn"/>
-<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fibIn"/></feMerge></filter>`,
-`<g filter="url(#paper)" opacity=".86"><path id="tape" d="M4 6 L236 6 L231 14 L236 22 L231 30 L236 38 L231 46 L236 54 L4 54 L9 46 L4 38 L9 30 L4 22 L9 14Z" fill="url(#wt)" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M4 6 L236 6 L231 14 L236 22 L231 30 L236 38 L231 46 L236 54 L4 54 L9 46 L4 38 L9 30 L4 22 L9 14Z" fill="url(#wsheen)"/>
-<path d="M70 8 Q75 30 68 52 M168 8 Q160 28 166 52" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/></g>`));
+add('w-washi', 'Washi tape', 'sticker', 'woodland', stickerSvg(240, 76, `<defs><pattern id="wt" width="26" height="76" patternUnits="userSpaceOnUse"><rect width="26" height="76" fill="${C.mint}"/><circle cx="13" cy="20" r="6" fill="${C.blush}"/><circle cx="0" cy="52" r="6" fill="${C.white}"/><circle cx="26" cy="52" r="6" fill="${C.white}"/></pattern></defs>
+<path d="M2 6 L238 6 L230 16 L238 26 L230 36 L238 46 L230 56 L238 70 L2 70 L10 60 L2 50 L10 40 L2 30 L10 20Z" fill="url(#wt)" stroke="${C.moss}" stroke-width="3"/>`));
 add('w-envelope', 'Love letter', 'magnet', 'woodland', magnetSvg(170, 130, `
 <rect x="10" y="15" width="150" height="100" rx="6" fill="${C.linen}" stroke="#c8b393" stroke-width="3"/>
 <path d="M10 20 L85 75 L160 20" fill="none" stroke="#c8b393" stroke-width="3"/><circle cx="85" cy="75" r="15" fill="${C.red}"/>
@@ -220,9 +219,9 @@ add('w-bell', 'Brass bell', 'charm', 'woodland', charmSvg(`
 <circle cx="60" cy="128" r="8" fill="#a9853f"/><path d="M45 70 Q48 58 56 54" stroke="#fff" stroke-width="4" opacity=".6" fill="none"/>`, face(60, 90, 0.9)));
 
 // ---------- Rainy-day pack (Desk reward) ----------
-add('r-cloud', 'Rain cloud', 'sticker', 'rainy', stickerSvg(190, 170, `
+add('r-cloud', 'Rain cloud', 'sticker', 'rainy', stickerSvg(190, 175, `
 <path d="M45 100 a30 30 0 0 1 10 -58 a38 38 0 0 1 70 -5 a30 30 0 0 1 25 63Z" fill="${C.white}" stroke="${C.sky}" stroke-width="4"/>
-${[[60, 118], [90, 128], [120, 118], [75, 146], [105, 148]].map(([x, y]) => `<path d="M${x} ${y} q-6 10 0 14 q6 -4 0 -14Z" fill="${C.sky}"/>`).join('')}`, face(95, 76, 1.15)));
+${[[62, 114], [96, 122], [130, 114], [79, 146], [113, 148]].map(([x, y]) => `<path d="M${x} ${y} q-10 14 0 20 q10 -6 0 -20Z" fill="${C.sky}" stroke="#5aa9e6" stroke-width="3"/>`).join('')}`, face(95, 76, 1.15)));
 add('r-umbrella', 'Umbrella', 'sticker', 'rainy', stickerSvg(190, 200, `
 <path d="M95 95 L95 170 Q95 188 80 188 Q68 188 68 175" stroke="${C.bark}" stroke-width="7" fill="none"/>
 <path d="M15 95 Q95 -10 175 95 Q155 80 135 95 Q115 80 95 95 Q75 80 55 95 Q35 80 15 95Z" fill="${C.rose}" stroke="${C.brick}" stroke-width="3"/>
@@ -297,7 +296,7 @@ add('g-frog', 'Pond frog', 'sticker', 'garden', stickerSvg(170, 150, `
 <circle cx="52" cy="52" r="6" fill="${C.ink}"/><circle cx="118" cy="52" r="6" fill="${C.ink}"/>
 <path d="M68 96 q17 14 34 0" fill="none" stroke="${C.ink}" stroke-width="3.5"/>
 <ellipse cx="44" cy="96" rx="10" ry="6" fill="${C.rose}" opacity=".7"/><ellipse cx="126" cy="96" rx="10" ry="6" fill="${C.rose}" opacity=".7"/>`));
-add('g-sunflower', 'Sunflower', 'sticker', 'garden', stickerSvg(180, 180, `${flower(90, 90, 30, C.butter, C.brown, 12, C.honey)}`, face(90, 92, 0.9)));
+add('g-sunflower', 'Sunflower', 'sticker', 'garden', stickerSvg(180, 180, `${flower(90, 90, 44, C.butter, C.brown, 12, C.honey)}`, face(90, 92, 1.05)));
 add('g-watering', 'Watering can', 'magnet', 'garden', magnetSvg(190, 150, `
 <path d="M62 58 Q90 6 118 58" fill="none" stroke="${C.sky}" stroke-width="10"/>
 <path d="M135 104 L176 54 L188 64 L142 126Z" fill="${C.sky}" stroke="${C.ink}" stroke-width="3"/>

@@ -7,7 +7,7 @@ A cozy cottage-core decorating game for hobby lovers, journalers and DIYers. Dec
 - **Three levels:** Grandma's kitchen (fridge), Pressed-flower journal (notebook) and Rainy afternoon desk. Each has a gentle prompt, and finishing one unlocks a new sticker pack and opens the next level.
 - **Free decorate mode** on 8 surfaces: fridge, almirah, notebook, desk, wall, laptop, phone and tote bag.
 - **Item behaviours:** stickers peel and stick back, magnets snap with a click, and charms dangle and sway.
-- **Editing:** drag, rotate, resize, bring forward or send back, peel off, undo, plus keyboard shortcuts (Delete, Esc, Cmd/Ctrl+Z).
+- **Editing:** drag, rotate, resize, bring forward or send back, remove, undo, plus keyboard shortcuts (Delete, Esc, Cmd/Ctrl+Z).
 - **Saving:** progress and layouts save locally in the browser. "Save picture" exports a PNG, or opens the share sheet on phones.
 - **Platforms:** an installable PWA that works offline, with a Capacitor config so the same code ships to iOS and Android.
 - **Art:** all original CC0 art. See [ASSETS.md](ASSETS.md) for credits and how to swap in your own illustrations.
