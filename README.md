@@ -9,6 +9,8 @@
 *Decorate a fridge, a journal and a desk with cute kawaii stickers, magnets and charms.*
 *There are no timers, no scores and nothing to get wrong.* ☁️💤
 
+### 🎮 [Play it live →](https://mathurarushi5-maker.github.io/unwind/) 🎮
+
 </div>
 
 ---
